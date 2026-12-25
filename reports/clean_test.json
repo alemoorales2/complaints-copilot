@@ -1,0 +1,177 @@
+{
+  "sizes": {
+    "train": 80298,
+    "val": 17789,
+    "test": 35092
+  },
+  "converged": true,
+  "confirmed": true,
+  "measured": {
+    "n_fit": 17789,
+    "temperatures": {
+      "tfidf": 0.9371694085613096,
+      "average": 0.8768659165960645
+    },
+    "results": {
+      "tfidf": {
+        "log_loss": 0.596396267414093,
+        "n": 35092,
+        "accuracy": 0.8122649036817509,
+        "accuracy_ci95": [
+          0.8082454690527756,
+          0.8165992248945628
+        ],
+        "macro_f1": 0.7080510102374588,
+        "macro_f1_ci95": [
+          0.7011986509559228,
+          0.7152068729625192
+        ],
+        "ece": 0.02248919558870906,
+        "error_at_coverage": {
+          "0.5": 0.044511569588510214,
+          "0.7": 0.08207132388861749,
+          "0.9": 0.14476142228414024,
+          "1.0": 0.18773509631824914
+        },
+        "f1_by_product": {
+          "Checking or savings account": 0.8002213613724405,
+          "Credit card": 0.8182440136830103,
+          "Credit reporting or other personal consumer reports": 0.5231646471846044,
+          "Debt collection": 0.8803241522357822,
+          "Debt or credit management": 0.25304136253041365,
+          "Money transfer, virtual currency, or money service": 0.6877966101694916,
+          "Mortgage": 0.9240316713032314,
+          "Payday loan, title loan, personal loan, or advance loan": 0.6403940886699507,
+          "Prepaid card": 0.5513626834381551,
+          "Student loan": 0.8883699205978515,
+          "Vehicle loan or lease": 0.8216106014271152
+        }
+      },
+      "tfidf_calibrated": {
+        "log_loss": 0.5950163970076358,
+        "n": 35092,
+        "accuracy": 0.8122649036817509,
+        "accuracy_ci95": [
+          0.8082454690527756,
+          0.8165992248945628
+        ],
+        "macro_f1": 0.7080510102374588,
+        "macro_f1_ci95": [
+          0.7011986509559228,
+          0.7152068729625192
+        ],
+        "ece": 0.017388998417581115,
+        "error_at_coverage": {
+          "0.5": 0.04422660435426873,
+          "0.7": 0.08182706399609185,
+          "0.9": 0.1446347718709432,
+          "1.0": 0.18773509631824914
+        },
+        "f1_by_product": {
+          "Checking or savings account": 0.8002213613724405,
+          "Credit card": 0.8182440136830103,
+          "Credit reporting or other personal consumer reports": 0.5231646471846044,
+          "Debt collection": 0.8803241522357822,
+          "Debt or credit management": 0.25304136253041365,
+          "Money transfer, virtual currency, or money service": 0.6877966101694916,
+          "Mortgage": 0.9240316713032314,
+          "Payday loan, title loan, personal loan, or advance loan": 0.6403940886699507,
+          "Prepaid card": 0.5513626834381551,
+          "Student loan": 0.8883699205978515,
+          "Vehicle loan or lease": 0.8216106014271152
+        }
+      },
+      "average": {
+        "log_loss": 0.5543665289878845,
+        "n": 35092,
+        "accuracy": 0.8281374672289981,
+        "accuracy_ci95": [
+          0.8242804627835404,
+          0.8324867491166078
+        ],
+        "macro_f1": 0.7310908678490029,
+        "macro_f1_ci95": [
+          0.7243605376724738,
+          0.7382009239523878
+        ],
+        "ece": 0.03681825002096786,
+        "error_at_coverage": {
+          "0.5": 0.03715946654508151,
+          "0.7": 0.07120175867122613,
+          "0.9": 0.12915175885761332,
+          "1.0": 0.17186253277100194
+        },
+        "f1_by_product": {
+          "Checking or savings account": 0.8177072457715598,
+          "Credit card": 0.8323362478907808,
+          "Credit reporting or other personal consumer reports": 0.5423987776928954,
+          "Debt collection": 0.8886746058531412,
+          "Debt or credit management": 0.2755344418052256,
+          "Money transfer, virtual currency, or money service": 0.711933457817009,
+          "Mortgage": 0.9326271186440678,
+          "Payday loan, title loan, personal loan, or advance loan": 0.6722288438617402,
+          "Prepaid card": 0.6175298804780877,
+          "Student loan": 0.9037580201649863,
+          "Vehicle loan or lease": 0.8472709063595393
+        }
+      },
+      "average_calibrated": {
+        "log_loss": 0.5480004919223589,
+        "n": 35092,
+        "accuracy": 0.8281374672289981,
+        "accuracy_ci95": [
+          0.8242804627835404,
+          0.8324867491166078
+        ],
+        "macro_f1": 0.7310908678490029,
+        "macro_f1_ci95": [
+          0.7243605376724738,
+          0.7382009239523878
+        ],
+        "ece": 0.013685370373360487,
+        "error_at_coverage": {
+          "0.5": 0.03693149435768839,
+          "0.7": 0.07079465885035008,
+          "0.9": 0.12899344584111705,
+          "1.0": 0.17186253277100194
+        },
+        "f1_by_product": {
+          "Checking or savings account": 0.8177072457715598,
+          "Credit card": 0.8323362478907808,
+          "Credit reporting or other personal consumer reports": 0.5423987776928954,
+          "Debt collection": 0.8886746058531412,
+          "Debt or credit management": 0.2755344418052256,
+          "Money transfer, virtual currency, or money service": 0.711933457817009,
+          "Mortgage": 0.9326271186440678,
+          "Payday loan, title loan, personal loan, or advance loan": 0.6722288438617402,
+          "Prepaid card": 0.6175298804780877,
+          "Student loan": 0.9037580201649863,
+          "Vehicle loan or lease": 0.8472709063595393
+        }
+      }
+    },
+    "average_vs_tfidf_calibrated": {
+      "log_loss": {
+        "difference": -0.047015905085276866,
+        "ci95": [
+          -0.05010673432869942,
+          -0.04357623638311178
+        ]
+      },
+      "accuracy": {
+        "difference": 0.015872563547247198,
+        "ci95": [
+          0.0132929157642768,
+          0.01824062464379348
+        ]
+      },
+      "macro_f1": {
+        "difference": 0.023039857611544146,
+        "ci95": [
+          0.01846325086818821,
+          0.02829659635823791
+        ]
+      }
+    }
+  }
+}

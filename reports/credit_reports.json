@@ -1,0 +1,130 @@
+{
+  "selection_log_loss": {
+    "0": 0.5350793904806161,
+    "2000": 0.5381047171793057,
+    "2000_corrected": 0.5365023292440689,
+    "5000": 0.5464910906888831,
+    "5000_corrected": 0.5391687334306435,
+    "15000": 0.5741420281687046,
+    "15000_corrected": 0.544956593323431
+  },
+  "selection_credit_reports_f1": {
+    "0": 0.6276150627615062,
+    "2000": 0.6376811594202898,
+    "2000_corrected": 0.6044444444444445,
+    "5000": 0.5843373493975904,
+    "5000_corrected": 0.5352112676056338,
+    "15000": 0.4953271028037383,
+    "15000_corrected": 0.42857142857142855
+  },
+  "chosen": "0",
+  "temperatures": {
+    "0": 0.8456801666668371,
+    "2000": 0.8439697038072529,
+    "2000_corrected": 0.8515682258875904,
+    "5000": 0.8461444396074992,
+    "5000_corrected": 0.8562218064147895,
+    "15000": 0.8533309521413159,
+    "15000_corrected": 0.857085839894368
+  },
+  "worth_it": false,
+  "current": {
+    "log_loss": 0.5271319645682986,
+    "n": 8713,
+    "accuracy": 0.8358774245380466,
+    "accuracy_ci95": [
+      0.8283570526799036,
+      0.8440261677952485
+    ],
+    "macro_f1": 0.7477416114844943,
+    "macro_f1_ci95": [
+      0.7288655139165816,
+      0.7623704259136773
+    ],
+    "ece": 0.018102635830080982,
+    "error_at_coverage": {
+      "0.5": 0.03558310376492191,
+      "0.7": 0.06771601901951141,
+      "0.9": 0.12394797245600608,
+      "1.0": 0.1641225754619534
+    },
+    "f1_by_product": {
+      "Checking or savings account": 0.8061797752808989,
+      "Credit card": 0.8443659899970579,
+      "Credit reporting or other personal consumer reports": 0.6459627329192547,
+      "Debt collection": 0.8987002269445018,
+      "Debt or credit management": 0.42857142857142855,
+      "Money transfer, virtual currency, or money service": 0.7253750815394651,
+      "Mortgage": 0.95625,
+      "Payday loan, title loan, personal loan, or advance loan": 0.6745562130177515,
+      "Prepaid card": 0.4772727272727273,
+      "Student loan": 0.9243421052631579,
+      "Vehicle loan or lease": 0.8435814455231931
+    }
+  },
+  "chosen_result": {
+    "log_loss": 0.5271319645682986,
+    "n": 8713,
+    "accuracy": 0.8358774245380466,
+    "accuracy_ci95": [
+      0.8283570526799036,
+      0.8440261677952485
+    ],
+    "macro_f1": 0.7477416114844943,
+    "macro_f1_ci95": [
+      0.7288655139165816,
+      0.7623704259136773
+    ],
+    "ece": 0.018102635830080982,
+    "error_at_coverage": {
+      "0.5": 0.03558310376492191,
+      "0.7": 0.06771601901951141,
+      "0.9": 0.12394797245600608,
+      "1.0": 0.1641225754619534
+    },
+    "f1_by_product": {
+      "Checking or savings account": 0.8061797752808989,
+      "Credit card": 0.8443659899970579,
+      "Credit reporting or other personal consumer reports": 0.6459627329192547,
+      "Debt collection": 0.8987002269445018,
+      "Debt or credit management": 0.42857142857142855,
+      "Money transfer, virtual currency, or money service": 0.7253750815394651,
+      "Mortgage": 0.95625,
+      "Payday loan, title loan, personal loan, or advance loan": 0.6745562130177515,
+      "Prepaid card": 0.4772727272727273,
+      "Student loan": 0.9243421052631579,
+      "Vehicle loan or lease": 0.8435814455231931
+    }
+  },
+  "difference": {
+    "log_loss": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "accuracy": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "macro_f1": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "credit_reports_f1": {
+    "n": 174,
+    "difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  }
+}

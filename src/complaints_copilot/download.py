@@ -21,6 +21,13 @@ FILES = [
     "CCDB_Export_20_July_2026.zip",
     "CCDB_Export_21_August_2026.zip",
 ]
+# Solo los usa la prueba limpia (clean_test.py).
+FILES_2025 = [
+    "CCDB_Export_11_May_2025_through_June_2025.zip",
+    "CCDB_Export_12_July_2025_through_August_2025.zip",
+    "CCDB_Export_13_September_2025_through_October_2025.zip",
+    "CCDB_Export_14_November_2025_through_December_2025.zip",
+]
 RAW_DIR = Path("data/raw")
 
 

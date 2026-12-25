@@ -20,8 +20,14 @@ ALPHA_GRID = [0.5, 0.25, 0.125]  # más alto = más regularización
 COVERAGES = [0.5, 0.7, 0.9, 1.0]
 
 
-def fit(alpha: float, x_train, y_train) -> LogisticRegression:
-    return LogisticRegression(alpha=alpha, max_iter=300).fit(x_train, y_train)
+def make_vectorizer() -> TfidfVectorizer:
+    return TfidfVectorizer(
+        ngram_range=(1, 2), min_df=5, max_features=100_000, sublinear_tf=True, dtype=np.float32
+    )
+
+
+def fit(alpha: float, x_train, y_train, max_iter: int = 300) -> LogisticRegression:
+    return LogisticRegression(alpha=alpha, max_iter=max_iter).fit(x_train, y_train)
 
 
 def evaluate(y_true, y_pred, confidence) -> dict:
@@ -47,9 +53,7 @@ def main() -> None:
     parts = {s: df.filter(pl.col("split") == s) for s in ("train", "val", "test")}
     y = {s: part["product"].to_numpy() for s, part in parts.items()}
 
-    vectorizer = TfidfVectorizer(
-        ngram_range=(1, 2), min_df=5, max_features=100_000, sublinear_tf=True, dtype=np.float32
-    )
+    vectorizer = make_vectorizer()
     x = {"train": vectorizer.fit_transform(parts["train"]["text"].to_list())}
     x |= {s: vectorizer.transform(parts[s]["text"].to_list()) for s in ("val", "test")}
 

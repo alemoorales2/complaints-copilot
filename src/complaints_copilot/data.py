@@ -58,11 +58,16 @@ def deduplicate(df: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def add_split(df: pl.DataFrame) -> pl.DataFrame:
-    return df.filter(pl.col("date") < END).with_columns(
-        pl.when(pl.col("date") < VAL_START)
+def add_split(
+    df: pl.DataFrame,
+    val_start: date = VAL_START,
+    test_start: date = TEST_START,
+    end: date = END,
+) -> pl.DataFrame:
+    return df.filter(pl.col("date") < end).with_columns(
+        pl.when(pl.col("date") < val_start)
         .then(pl.lit("train"))
-        .when(pl.col("date") < TEST_START)
+        .when(pl.col("date") < test_start)
         .then(pl.lit("val"))
         .otherwise(pl.lit("test"))
         .alias("split")
