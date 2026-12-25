@@ -1,60 +1,170 @@
-{"id": "21839420", "core": ["15 USC 1692g"], "related": ["15 USC 1681s-2", "15 USC 1681i", "15 USC 1692e"], "note": "Pide validar la deuda y discute lo reportado."}
-{"id": "21938517", "core": ["15 USC 1692g"], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1681s-2"], "note": "Peajes de un vehículo que ya no tenía; pide validación."}
-{"id": "22524770", "core": ["15 USC 1692g"], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1692c"], "note": "Duda de que el cobrador tenga derecho sobre la deuda."}
-{"id": "22282253", "core": ["15 USC 1692g", "15 USC 1692c"], "related": ["15 USC 1692d", "15 USC 1692e", "15 USC 1692b"], "note": "Persona equivocada; siguen escribiendo tras la disputa por escrito."}
-{"id": "22705439", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g", "15 USC 1692c", "15 USC 1692e"], "note": "Discute la exactitud de lo que reporta el cobrador."}
-{"id": "22304125", "core": ["15 USC 1692g"], "related": [], "note": "Nunca recibió el aviso de deuda por escrito."}
-{"id": "22533259", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g", "15 USC 1692e"], "note": "Deuda ya pagada que sigue en su informe."}
-{"id": "22172361", "core": ["15 USC 1692g"], "related": ["15 USC 1681s-2", "15 USC 1692c", "15 USC 1692e", "15 USC 1692f"], "note": "No le prueban quién es el dueño de la deuda."}
-{"id": "22748890", "core": [], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1692g"], "note": "Pide el historial de un acuerdo de pago: ninguna de las normas lo regula."}
-{"id": "21855492", "core": ["15 USC 1692g", "15 USC 1681s-2"], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1681i"], "note": "Sin validar y aun así reportada."}
-{"id": "21888952", "core": ["15 USC 1681c-2", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681m", "15 USC 1681c-1", "15 USC 1692g"], "note": "Cobro por una cuenta abierta con robo de identidad."}
-{"id": "21939479", "core": ["15 USC 1692c", "15 USC 1692g"], "related": ["15 USC 1692d", "15 USC 1692e"], "note": "Mensajes tras pedir por escrito el cese."}
-{"id": "21848314", "core": [], "related": [], "note": "Cierre de cuenta: decisión contractual del banco."}
-{"id": "21934386", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "El banco lo reporta como sospechoso de fraude."}
-{"id": "22518358", "core": [], "related": [], "note": "Bono de apertura no pagado: sería Reg DD."}
-{"id": "22226250", "core": ["12 CFR 1005.6", "12 CFR 1005.11"], "related": ["12 CFR 1005.2"], "note": "Retirada no autorizada tras engaño para obtener sus claves."}
-{"id": "22706151", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Transferencia hecha por él mismo, engañado: depende de la definición de no autorizada."}
-{"id": "22292211", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Cargo no autorizado; niegan la reclamación y los documentos."}
-{"id": "22521670", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.6"], "note": "Envío al destinatario equivocado."}
-{"id": "22165236", "core": [], "related": [], "note": "Cuenta de empresa cerrada: Reg E solo cubre a consumidores."}
-{"id": "22746248", "core": [], "related": [], "note": "Fondos retenidos: sería Reg CC o el contrato."}
-{"id": "21858268", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.15", "12 CFR 1005.18"], "note": "Fraude en tarjeta de prestaciones y abono provisional revertido."}
-{"id": "21839077", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "12 CFR 1026.13"], "note": "Disputa directa ante el emisor de la tarjeta."}
-{"id": "21934854", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Reembolso prometido que no llega."}
-{"id": "22524314", "core": ["12 CFR 1026.53"], "related": ["12 CFR 1026.13", "12 CFR 1026.54", "12 CFR 1026.10", "12 CFR 1026.7"], "note": "Pago aplicado al saldo promocional equivocado."}
-{"id": "22265685", "core": ["12 CFR 1026.12", "12 CFR 1026.13"], "related": [], "note": "Pago con tarjeta de crédito a un estafador."}
-{"id": "22708467", "core": ["12 CFR 1026.53", "12 CFR 1026.54"], "related": ["12 CFR 1026.16", "12 CFR 1026.60", "12 CFR 1026.6", "12 CFR 1026.5", "12 CFR 1026.9"], "note": "Transferencia de saldo: pierde el periodo sin intereses."}
-{"id": "22307091", "core": ["12 CFR 1026.13", "12 CFR 1005.11"], "related": ["12 CFR 1026.12", "12 CFR 1005.10", "12 CFR 1005.6", "12 CFR 1005.2"], "note": "Disputa sin respuesta y pago automático no autorizado."}
-{"id": "22531695", "core": ["12 CFR 1026.9"], "related": ["12 CFR 1026.52", "12 CFR 1026.60", "12 CFR 1026.11"], "note": "Devolución de la cuota anual."}
-{"id": "22163670", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Disputa por servicio distinto del contratado."}
-{"id": "22746419", "core": [], "related": [], "note": "Puntos de fidelidad."}
-{"id": "21855509", "core": ["12 CFR 1005.11", "12 CFR 1026.12"], "related": ["12 CFR 1005.6", "12 CFR 1005.2", "12 CFR 1005.12", "12 CFR 1026.13"], "note": "Fraude en una tarjeta que mezcla débito y crédito."}
-{"id": "21838749", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.6"], "note": "Envío al teléfono equivocado."}
-{"id": "21936387", "core": [], "related": ["12 CFR 1005.11", "12 CFR 1005.2", "12 CFR 1005.10"], "note": "Quiere cancelar un pago autorizado: no hay ese derecho."}
-{"id": "22464927", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.6"], "note": "Niegan la disputa sin entregar documentos."}
-{"id": "22235023", "core": [], "related": [], "note": "Disponibilidad de un cheque: sería Reg CC."}
-{"id": "22703277", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Pago hecho por ella misma, engañada."}
-{"id": "22290607", "core": [], "related": [], "note": "PayPal cierra la cuenta y retiene fondos 120 días."}
-{"id": "22515602", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Pagos hechos por ellos mismos, engañados."}
-{"id": "21851987", "core": ["12 CFR 1024.35", "12 CFR 1026.36"], "related": ["12 CFR 1024.34", "12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1024.17", "12 CFR 1005.10", "12 CFR 1005.11"], "note": "Liquidación mal aplicada y cobros posteriores."}
-{"id": "21935115", "core": ["12 CFR 1026.36", "12 CFR 1024.35"], "related": ["12 CFR 1024.36"], "note": "No abonan un pago a capital."}
-{"id": "22519212", "core": ["12 CFR 1024.17", "12 CFR 1024.30"], "related": ["12 CFR 1024.34", "12 CFR 1024.35", "12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1024.31"], "note": "Sucesor confirmado que no recibe el excedente de escrow."}
-{"id": "22228848", "core": [], "related": ["15 USC 1681b", "12 CFR 1026.36"], "note": "Uso indebido de sus datos por el prestamista: sería Reg P."}
-{"id": "22702795", "core": ["12 CFR 1026.36", "12 CFR 1024.35"], "related": ["12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1026.41"], "note": "Pagos mal aplicados y liquidación no respetada."}
-{"id": "22292860", "core": ["12 CFR 1024.33", "12 CFR 1024.35"], "related": ["12 CFR 1026.36", "12 CFR 1024.36", "12 CFR 1024.38"], "note": "Pago perdido en el cambio de administrador."}
-{"id": "22523199", "core": ["12 CFR 1024.33", "12 CFR 1024.35"], "related": ["12 CFR 1026.36", "12 CFR 1024.38", "12 CFR 1024.36"], "note": "Pago al administrador anterior sin abonar."}
-{"id": "22164568", "core": ["12 CFR 1024.34"], "related": ["12 CFR 1024.35", "12 CFR 1024.36", "12 CFR 1024.17"], "note": "No devuelven el escrow tras liquidar."}
-{"id": "21850372", "core": ["15 USC 1681c-2"], "related": ["15 USC 1681i", "15 USC 1681c-1", "15 USC 1681s-2"], "note": "Bloqueo por robo de identidad."}
-{"id": "21938634", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "Reportan un impago que no existió."}
-{"id": "22469204", "core": ["15 USC 1681c", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "Deuda antigua que reaparece como nueva."}
-{"id": "22220944", "core": ["15 USC 1681c"], "related": ["15 USC 1681s-2", "15 USC 1681i", "15 USC 1681e"], "note": "Dato de más de siete años."}
-{"id": "22697210", "core": ["15 USC 1681i", "15 USC 1681e"], "related": ["15 USC 1681s-2"], "note": "Disputa ante la agencia de informes."}
-{"id": "21841477", "core": [], "related": ["15 USC 1692f", "15 USC 1692g", "15 USC 1681s-2"], "note": "Saldo tras el embargo del coche: derecho estatal."}
-{"id": "21915271", "core": [], "related": ["15 USC 1681s-2", "12 CFR 1026.21"], "note": "Saldo tras siniestro total: contrato y seguro."}
-{"id": "21851793", "core": [], "related": [], "note": "No describe ningún problema."}
-{"id": "21965675", "core": [], "related": ["12 CFR 1026.17", "12 CFR 1026.18", "12 CFR 1026.20"], "note": "Dificultad para pagar un préstamo personal."}
-{"id": "21839595", "core": [], "related": [], "note": "Regla del tenedor de la FTC (16 CFR 433)."}
-{"id": "21942452", "core": [], "related": ["12 CFR 1026.46", "12 CFR 1026.47", "12 CFR 1026.48"], "note": "Intereses y documentación de préstamos privados antiguos."}
-{"id": "21822956", "core": ["12 CFR 1005.11", "12 CFR 1005.18"], "related": ["12 CFR 1005.6", "12 CFR 1005.2"], "note": "Fraude en tarjeta prepago; pide abono provisional."}
-{"id": "21941421", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.18"], "note": "Robo del saldo de Cash App."}
+{"id": "21839420", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g"], "related": ["15 USC 1681s-2", "15 USC 1681i", "15 USC 1692e"], "note": "Pide validar la deuda y discute lo reportado."}
+{"id": "21938517", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g"], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1681s-2"], "note": "Peajes de un vehículo que ya no tenía; pide validación."}
+{"id": "22524770", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g"], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1692c"], "note": "Duda de que el cobrador tenga derecho sobre la deuda."}
+{"id": "22282253", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g", "15 USC 1692c"], "related": ["15 USC 1692d", "15 USC 1692e", "15 USC 1692b"], "note": "Persona equivocada; siguen escribiendo tras la disputa por escrito."}
+{"id": "22705439", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g", "15 USC 1692c", "15 USC 1692e"], "note": "Discute la exactitud de lo que reporta el cobrador."}
+{"id": "22304125", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g"], "related": [], "note": "Nunca recibió el aviso de deuda por escrito."}
+{"id": "22533259", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g", "15 USC 1692e"], "note": "Deuda ya pagada que sigue en su informe."}
+{"id": "22172361", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g"], "related": ["15 USC 1681s-2", "15 USC 1692c", "15 USC 1692e", "15 USC 1692f"], "note": "No le prueban quién es el dueño de la deuda."}
+{"id": "22748890", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1692g"], "note": "Pide el historial de un acuerdo de pago: ninguna de las normas lo regula."}
+{"id": "21855492", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692g", "15 USC 1681s-2"], "related": ["15 USC 1692e", "15 USC 1692f", "15 USC 1681i"], "note": "Sin validar y aun así reportada."}
+{"id": "21888952", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681c-2", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681m", "15 USC 1681c-1", "15 USC 1692g"], "note": "Cobro por una cuenta abierta con robo de identidad."}
+{"id": "21939479", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1692c", "15 USC 1692g"], "related": ["15 USC 1692d", "15 USC 1692e"], "note": "Mensajes tras pedir por escrito el cese."}
+{"id": "21848314", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Cierre de cuenta: decisión contractual del banco."}
+{"id": "21934386", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "El banco lo reporta como sospechoso de fraude."}
+{"id": "22518358", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Bono de apertura no pagado: sería Reg DD."}
+{"id": "22226250", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.6", "12 CFR 1005.11"], "related": ["12 CFR 1005.2"], "note": "Retirada no autorizada tras engaño para obtener sus claves."}
+{"id": "22706151", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Transferencia hecha por él mismo, engañado: depende de la definición de no autorizada."}
+{"id": "22292211", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Cargo no autorizado; niegan la reclamación y los documentos."}
+{"id": "22521670", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.6"], "note": "Envío al destinatario equivocado."}
+{"id": "22165236", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Cuenta de empresa cerrada: Reg E solo cubre a consumidores."}
+{"id": "22746248", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Fondos retenidos: sería Reg CC o el contrato."}
+{"id": "21858268", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.15", "12 CFR 1005.18"], "note": "Fraude en tarjeta de prestaciones y abono provisional revertido."}
+{"id": "21839077", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "12 CFR 1026.13"], "note": "Disputa directa ante el emisor de la tarjeta."}
+{"id": "21934854", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Reembolso prometido que no llega."}
+{"id": "22524314", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.53"], "related": ["12 CFR 1026.13", "12 CFR 1026.54", "12 CFR 1026.10", "12 CFR 1026.7"], "note": "Pago aplicado al saldo promocional equivocado."}
+{"id": "22265685", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.12", "12 CFR 1026.13"], "related": [], "note": "Pago con tarjeta de crédito a un estafador."}
+{"id": "22708467", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.53", "12 CFR 1026.54"], "related": ["12 CFR 1026.16", "12 CFR 1026.60", "12 CFR 1026.6", "12 CFR 1026.5", "12 CFR 1026.9"], "note": "Transferencia de saldo: pierde el periodo sin intereses."}
+{"id": "22307091", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.13", "12 CFR 1005.11"], "related": ["12 CFR 1026.12", "12 CFR 1005.10", "12 CFR 1005.6", "12 CFR 1005.2"], "note": "Disputa sin respuesta y pago automático no autorizado."}
+{"id": "22531695", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.9"], "related": ["12 CFR 1026.52", "12 CFR 1026.60", "12 CFR 1026.11"], "note": "Devolución de la cuota anual."}
+{"id": "22163670", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Disputa por servicio distinto del contratado."}
+{"id": "22746419", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Puntos de fidelidad."}
+{"id": "21855509", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11", "12 CFR 1026.12"], "related": ["12 CFR 1005.6", "12 CFR 1005.2", "12 CFR 1005.12", "12 CFR 1026.13"], "note": "Fraude en una tarjeta que mezcla débito y crédito."}
+{"id": "21838749", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.6"], "note": "Envío al teléfono equivocado."}
+{"id": "21936387", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["12 CFR 1005.11", "12 CFR 1005.2", "12 CFR 1005.10"], "note": "Quiere cancelar un pago autorizado: no hay ese derecho."}
+{"id": "22464927", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.6"], "note": "Niegan la disputa sin entregar documentos."}
+{"id": "22235023", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Disponibilidad de un cheque: sería Reg CC."}
+{"id": "22703277", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Pago hecho por ella misma, engañada."}
+{"id": "22290607", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "PayPal cierra la cuenta y retiene fondos 120 días."}
+{"id": "22515602", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Pagos hechos por ellos mismos, engañados."}
+{"id": "21851987", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1024.35", "12 CFR 1026.36"], "related": ["12 CFR 1024.34", "12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1024.17", "12 CFR 1005.10", "12 CFR 1005.11"], "note": "Liquidación mal aplicada y cobros posteriores."}
+{"id": "21935115", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.36", "12 CFR 1024.35"], "related": ["12 CFR 1024.36"], "note": "No abonan un pago a capital."}
+{"id": "22519212", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1024.17", "12 CFR 1024.30"], "related": ["12 CFR 1024.34", "12 CFR 1024.35", "12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1024.31"], "note": "Sucesor confirmado que no recibe el excedente de escrow."}
+{"id": "22228848", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["15 USC 1681b", "12 CFR 1026.36"], "note": "Uso indebido de sus datos por el prestamista: sería Reg P."}
+{"id": "22702795", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1026.36", "12 CFR 1024.35"], "related": ["12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1026.41"], "note": "Pagos mal aplicados y liquidación no respetada."}
+{"id": "22292860", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1024.33", "12 CFR 1024.35"], "related": ["12 CFR 1026.36", "12 CFR 1024.36", "12 CFR 1024.38"], "note": "Pago perdido en el cambio de administrador."}
+{"id": "22523199", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1024.33", "12 CFR 1024.35"], "related": ["12 CFR 1026.36", "12 CFR 1024.38", "12 CFR 1024.36"], "note": "Pago al administrador anterior sin abonar."}
+{"id": "22164568", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1024.34"], "related": ["12 CFR 1024.35", "12 CFR 1024.36", "12 CFR 1024.17"], "note": "No devuelven el escrow tras liquidar."}
+{"id": "21850372", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681c-2"], "related": ["15 USC 1681i", "15 USC 1681c-1", "15 USC 1681s-2"], "note": "Bloqueo por robo de identidad."}
+{"id": "21938634", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "Reportan un impago que no existió."}
+{"id": "22469204", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681c", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "Deuda antigua que reaparece como nueva."}
+{"id": "22220944", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681c"], "related": ["15 USC 1681s-2", "15 USC 1681i", "15 USC 1681e"], "note": "Dato de más de siete años."}
+{"id": "22697210", "split": "desarrollo", "sample": "por producto", "core": ["15 USC 1681i", "15 USC 1681e"], "related": ["15 USC 1681s-2"], "note": "Disputa ante la agencia de informes."}
+{"id": "21841477", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["15 USC 1692f", "15 USC 1692g", "15 USC 1681s-2"], "note": "Saldo tras el embargo del coche: derecho estatal."}
+{"id": "21915271", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["15 USC 1681s-2", "12 CFR 1026.21"], "note": "Saldo tras siniestro total: contrato y seguro."}
+{"id": "21851793", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "No describe ningún problema."}
+{"id": "21965675", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["12 CFR 1026.17", "12 CFR 1026.18", "12 CFR 1026.20"], "note": "Dificultad para pagar un préstamo personal."}
+{"id": "21839595", "split": "desarrollo", "sample": "por producto", "core": [], "related": [], "note": "Regla del tenedor de la FTC (16 CFR 433)."}
+{"id": "21942452", "split": "desarrollo", "sample": "por producto", "core": [], "related": ["12 CFR 1026.46", "12 CFR 1026.47", "12 CFR 1026.48"], "note": "Intereses y documentación de préstamos privados antiguos."}
+{"id": "21822956", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11", "12 CFR 1005.18"], "related": ["12 CFR 1005.6", "12 CFR 1005.2"], "note": "Fraude en tarjeta prepago; pide abono provisional."}
+{"id": "21941421", "split": "desarrollo", "sample": "por producto", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.18"], "note": "Robo del saldo de Cash App."}
+{"id": "22634148", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692e"], "note": "Se entera del cobro por su informe; el cobrador no responde."}
+{"id": "22596878", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Cuenta restringida hasta verificar la identidad."}
+{"id": "22706809", "split": "desarrollo", "sample": "al azar", "core": [], "related": ["12 CFR 1026.12", "12 CFR 1026.10", "12 CFR 1026.13", "15 USC 1681s-2"], "note": "Impagos en una tarjeta nueva que no estaba vinculada a la app."}
+{"id": "22397356", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1692c"], "related": ["15 USC 1692d", "15 USC 1692e"], "note": "Siguen llamando durante la validación y tras pedir el cese."}
+{"id": "22082053", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692e", "15 USC 1681c"], "note": "Sin aviso ni validación y ya reportada."}
+{"id": "22521272", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1026.18"], "related": ["12 CFR 1026.17", "12 CFR 1026.4", "12 CFR 1026.22", "12 CFR 1026.6"], "note": "Costes del préstamo que no entendió al contratarlo."}
+{"id": "21899450", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Producto distinto del descrito."}
+{"id": "21790094", "split": "desarrollo", "sample": "al azar", "core": [], "related": ["12 CFR 1026.4"], "note": "Devolución del seguro GAP: ley estatal."}
+{"id": "22585784", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Bono de bienvenida de una tarjeta."}
+{"id": "22218117", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.10"], "note": "Cargo ACH no autorizado que el banco no quiere tramitar."}
+{"id": "22447980", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Bono por domiciliar la nómina."}
+{"id": "22196031", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681c-2", "15 USC 1681e", "15 USC 1692e"], "note": "No reconoce la cuenta que reportan."}
+{"id": "22151020", "split": "desarrollo", "sample": "al azar", "core": [], "related": ["12 CFR 1026.13", "15 USC 1681s-2"], "note": "Desacuerdo sobre cómo describen el cierre de la cuenta."}
+{"id": "22185240", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.6", "12 CFR 1005.11"], "related": ["12 CFR 1005.2"], "note": "Tarjeta y PIN robados."}
+{"id": "21878370", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692e"], "related": ["15 USC 1692g", "15 USC 1692i", "15 USC 1692f", "15 USC 1681m", "15 USC 1681c-2"], "note": "Demanda por cuentas que no son suyas."}
+{"id": "22613348", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g"], "related": ["15 USC 1692e", "15 USC 1681s-2"], "note": "Deuda que no reconoce."}
+{"id": "21860406", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.33"], "related": ["12 CFR 1005.34", "12 CFR 1005.31", "12 CFR 1005.30"], "note": "Remesa no entregada; no le devuelven el dinero."}
+{"id": "22430731", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Revierten el abono de cargos no autorizados."}
+{"id": "22683341", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Publicidad de una cuenta: sería Reg DD."}
+{"id": "22291471", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681s-2", "12 CFR 1026.12"], "related": ["15 USC 1681c-2", "15 USC 1681i", "15 USC 1681m", "15 USC 1692g", "12 CFR 1026.13", "15 USC 1681g"], "note": "Tarjeta abierta con robo de identidad."}
+{"id": "21856670", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Retiradas de cajero no autorizadas."}
+{"id": "22298608", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1692e"], "related": ["15 USC 1692i", "15 USC 1681m", "15 USC 1692f"], "note": "Sentencia por una deuda que no es suya."}
+{"id": "22684865", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Puntos perdidos al cerrar y reabrir la cuenta."}
+{"id": "22584851", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Cheque devuelto sin documentos: sería Reg CC."}
+{"id": "22635260", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": ["12 CFR 1005.11"], "note": "El banco no explica cómo validó un cargo disputado."}
+{"id": "22647250", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681s-2", "15 USC 1681i"], "related": ["15 USC 1681e", "15 USC 1681c-2", "15 USC 1692g", "15 USC 1681c"], "note": "Cuentas canceladas que siguen con saldo vencido."}
+{"id": "22314123", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692c", "15 USC 1692e"], "related": ["15 USC 1692g", "15 USC 1692f"], "note": "Contacto tras el cese y amenaza de un gravamen prescrito."}
+{"id": "22163473", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Cambio en la verificación de cuentas externas."}
+{"id": "21833499", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692g"], "related": ["15 USC 1692e", "15 USC 1681s-2"], "note": "Carta de disputa y validación."}
+{"id": "21984724", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1026.52", "12 CFR 1026.13"], "related": ["12 CFR 1026.10"], "note": "Comisión por un pago devuelto por error."}
+{"id": "22426759", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1026.12", "12 CFR 1026.13"], "related": [], "note": "Cargos no autorizados repetidos."}
+{"id": "21970072", "split": "desarrollo", "sample": "al azar", "core": [], "related": ["12 CFR 1026.10"], "note": "No consigue entrar en la web para pagar."}
+{"id": "22386994", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692d", "15 USC 1692c"], "related": ["15 USC 1692e"], "note": "Llamadas diarias desde varios números."}
+{"id": "22537260", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Cash App desactiva la cuenta."}
+{"id": "21899368", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "PayPal limita la cuenta y retiene recompensas."}
+{"id": "22634973", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Niega disputas de cargos no autorizados sin explicarlo."}
+{"id": "21878199", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "Intereses de un préstamo federal de estudios."}
+{"id": "21773102", "split": "desarrollo", "sample": "al azar", "core": [], "related": ["15 USC 1681s-2"], "note": "Regla del tenedor de la FTC y ley estatal de vehículos defectuosos."}
+{"id": "21789107", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g"], "note": "El acreedor reporta sin responder a la disputa."}
+{"id": "22333751", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Cargos no autorizados con tarjeta de débito."}
+{"id": "21929223", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1024.35"], "related": ["12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1026.41"], "note": "Sigue como deudora tras la liberación firmada."}
+{"id": "22173085", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681m"], "related": ["15 USC 1681b", "15 USC 1681g"], "note": "Denegación sin aviso de los motivos."}
+{"id": "22288375", "split": "desarrollo", "sample": "al azar", "core": [], "related": ["12 CFR 1005.11", "12 CFR 1026.13", "12 CFR 1026.12"], "note": "Obra sin terminar pagada con débito: el cargo estaba autorizado."}
+{"id": "21981466", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Acceso no autorizado a Coinbase y transferencia desde su banco."}
+{"id": "22173028", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681s-2", "15 USC 1681c"], "related": ["15 USC 1681i", "15 USC 1681e"], "note": "Saldo imposible y fechas renovadas."}
+{"id": "22520030", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681i"], "related": ["15 USC 1681s-2", "15 USC 1681e", "15 USC 1692g"], "note": "Cuenta borrada y reinsertada sin aviso."}
+{"id": "21938941", "split": "desarrollo", "sample": "al azar", "core": ["12 CFR 1005.18"], "related": ["12 CFR 1005.7", "12 CFR 1005.8", "12 CFR 1005.19"], "note": "Cuota mensual no informada en una prepago."}
+{"id": "21790864", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1681c-2", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g", "15 USC 1681m", "15 USC 1681c-1"], "note": "Cuentas abiertas con robo de identidad."}
+{"id": "22580172", "split": "desarrollo", "sample": "al azar", "core": [], "related": [], "note": "No describe ningún problema concreto."}
+{"id": "22343196", "split": "desarrollo", "sample": "al azar", "core": ["15 USC 1692d", "15 USC 1692c"], "related": ["15 USC 1692g", "15 USC 1692b", "15 USC 1692e"], "note": "Llamadas constantes de una empresa desconocida."}
+{"id": "22655658", "split": "reserva", "sample": "al azar", "core": ["15 USC 1692c"], "related": ["15 USC 1692b", "15 USC 1692e", "15 USC 1692g", "15 USC 1692d"], "note": "Mensaje de voz que terceros pudieron oír."}
+{"id": "22292212", "split": "reserva", "sample": "al azar", "core": [], "related": ["12 CFR 1005.18", "12 CFR 1005.15"], "note": "Tarjeta prepago bloqueada por verificación."}
+{"id": "22449905", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1024.35"], "related": ["12 CFR 1024.36", "12 CFR 1024.38", "12 CFR 1026.41"], "note": "Aparece una segunda hipoteca por error."}
+{"id": "22437267", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Promoción no abonada."}
+{"id": "22321670", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.12", "12 CFR 1026.13"], "related": ["15 USC 1681c-2", "15 USC 1681s-2", "15 USC 1681c-1", "15 USC 1681g"], "note": "Factura de una tarjeta que no abrió."}
+{"id": "22368897", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Consecuencias fiscales de un plan de pago."}
+{"id": "22291136", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Retenciones fiscales a un comercio."}
+{"id": "22344950", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.10", "12 CFR 1005.11"], "related": ["12 CFR 1005.6", "12 CFR 1005.2"], "note": "Cargo recurrente tras cancelar."}
+{"id": "21935811", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.24"], "related": ["12 CFR 1026.16", "15 USC 1681m", "15 USC 1681b"], "note": "Publicidad hipotecaria engañosa."}
+{"id": "21911197", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681i", "15 USC 1681s-2"], "related": ["15 USC 1681e"], "note": "Datos distintos en cada agencia."}
+{"id": "22705856", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Bono de apertura no pagado."}
+{"id": "22684780", "split": "reserva", "sample": "al azar", "core": [], "related": ["12 CFR 1026.17", "12 CFR 1026.18"], "note": "El préstamo no baja por los intereses."}
+{"id": "22082175", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.2", "12 CFR 1005.33", "12 CFR 1005.34"], "note": "Transferencia cancelada que no vuelve."}
+{"id": "22582036", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681s-2"], "related": ["15 USC 1692g", "15 USC 1692f", "15 USC 1681i"], "note": "Discute el saldo reportado tras vender el vehículo."}
+{"id": "22402217", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681c-2", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692g", "15 USC 1681m"], "note": "Cuentas abiertas de forma fraudulenta."}
+{"id": "22651722", "split": "reserva", "sample": "al azar", "core": ["15 USC 1692e"], "related": ["15 USC 1692f", "15 USC 1692i"], "note": "El bufete cobrador le informó mal sobre el juicio."}
+{"id": "22410614", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.6", "12 CFR 1005.2", "12 CFR 1005.10", "12 CFR 1026.12", "12 CFR 1026.13"], "note": "Movimientos no autorizados desde su cuenta."}
+{"id": "22701773", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1681e", "15 USC 1681c"], "note": "Reportan una quiebra que no existió."}
+{"id": "21945334", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.18"], "related": ["12 CFR 1026.4", "12 CFR 1026.17"], "note": "Costes mal declarados en la financiación de un coche."}
+{"id": "22214059", "split": "reserva", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1681s-2"], "related": ["15 USC 1681i", "15 USC 1692e"], "note": "Reporta sin validar."}
+{"id": "22746498", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681c", "15 USC 1681i", "15 USC 1681s-2"], "related": ["15 USC 1681e", "15 USC 1692g", "15 USC 1692e"], "note": "Deuda antigua con saldo incorrecto."}
+{"id": "22291214", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681i", "15 USC 1681s-2"], "related": ["15 USC 1681c", "15 USC 1681e"], "note": "Deuda liquidada que borran y vuelven a añadir."}
+{"id": "22317727", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Acuerdo verbal sobre recargos."}
+{"id": "22292396", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Cuenta vaciada tras el robo del móvil."}
+{"id": "22294520", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681i", "15 USC 1681s-2", "15 USC 1681e"], "related": ["15 USC 1681c", "15 USC 1692g", "15 USC 1692e"], "note": "Disputa general de exactitud."}
+{"id": "22332190", "split": "reserva", "sample": "al azar", "core": [], "related": ["12 CFR 1005.2", "12 CFR 1005.11", "12 CFR 1005.3"], "note": "Cuenta de empresa: Reg E solo cubre a consumidores."}
+{"id": "22199708", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Envío inducido por un falso empleado del banco."}
+{"id": "22449932", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Retención de cheques: sería Reg CC."}
+{"id": "22383831", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.18"], "note": "Sin abono provisional ni resolución."}
+{"id": "22159770", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681c-2"], "related": ["15 USC 1681s-2", "15 USC 1681i", "15 USC 1681m", "15 USC 1681g"], "note": "Préstamo abierto a su nombre."}
+{"id": "22294653", "split": "reserva", "sample": "al azar", "core": [], "related": ["12 CFR 1026.12", "12 CFR 1026.13"], "note": "Servicio financiado que no se prestó: no es tarjeta de crédito."}
+{"id": "22406919", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "No le dejan cerrar la cuenta."}
+{"id": "22290213", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i"], "note": "Reportan impago tras impedirle pagar."}
+{"id": "22567772", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Cargo por daños no justificado."}
+{"id": "21777433", "split": "reserva", "sample": "al azar", "core": ["15 USC 1692g"], "related": ["15 USC 1692c", "15 USC 1692e", "15 USC 1681s-2"], "note": "Carta de disputa y validación."}
+{"id": "21866631", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1024.41"], "related": ["12 CFR 1024.36", "12 CFR 1024.35", "12 CFR 1024.40", "12 CFR 1024.38", "12 CFR 1024.39"], "note": "Solicitud de modificación sin decisión."}
+{"id": "22551096", "split": "reserva", "sample": "al azar", "core": [], "related": ["12 CFR 1005.11"], "note": "Un comercio no devuelve el importe."}
+{"id": "22669558", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Envío inducido por una estafa."}
+{"id": "22655223", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Escuela cerrada: contrato y regla del tenedor."}
+{"id": "22327230", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.2", "12 CFR 1026.32"], "related": ["12 CFR 1026.17", "12 CFR 1026.18", "12 CFR 1026.19", "12 CFR 1026.37", "12 CFR 1026.38", "12 CFR 1026.3", "12 CFR 1026.43", "12 CFR 1026.33", "12 CFR 1026.34", "12 CFR 1026.1"], "note": "Contrato de inversión en la vivienda que actúa como préstamo."}
+{"id": "22748157", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "PayPal no le deja transferir su saldo."}
+{"id": "22385577", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Cuenta embargada por un impuesto."}
+{"id": "21780675", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681i", "15 USC 1681s-2"], "related": ["15 USC 1681e"], "note": "La agencia mantiene una cuenta por algo no entregado."}
+{"id": "22640639", "split": "reserva", "sample": "al azar", "core": ["15 USC 1692g", "15 USC 1692c"], "related": ["15 USC 1681s-2", "15 USC 1692e", "15 USC 1681i"], "note": "Pide verificación y cese."}
+{"id": "22392822", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2"], "note": "Transacción no autorizada en Cash App."}
+{"id": "22429320", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.11"], "related": ["12 CFR 1026.13", "12 CFR 1026.21"], "note": "No le devuelven el saldo a su favor."}
+{"id": "22542870", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681s-2"], "related": ["15 USC 1681i"], "note": "Saldo reportado tras el embargo, sin cuentas de la venta."}
+{"id": "22323523", "split": "reserva", "sample": "al azar", "core": ["15 USC 1681m"], "related": ["15 USC 1681g", "15 USC 1681b", "12 CFR 1026.9"], "note": "Rebajan el límite sin aviso de motivos."}
+{"id": "22180222", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "No puede entrar en su cuenta."}
+{"id": "22746902", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.2", "12 CFR 1005.11"], "related": ["12 CFR 1005.6"], "note": "Estafa de inversión con envíos hechos por él."}
+{"id": "21944834", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Retención de un cheque: sería Reg CC."}
+{"id": "21901467", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11", "12 CFR 1005.6"], "related": ["12 CFR 1005.2", "12 CFR 1005.18"], "note": "Retirada no autorizada en la cuenta de un menor."}
+{"id": "22281776", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Cash App no le deja mover su saldo."}
+{"id": "21943904", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "El portal no refleja sus pagos del préstamo de estudios."}
+{"id": "22752271", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1005.11"], "related": ["12 CFR 1005.3", "12 CFR 1005.2"], "note": "El cajero se queda con un cheque y no lo abona."}
+{"id": "22636662", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Embargo judicial que tramita como acreedor."}
+{"id": "22219921", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Cargo por habitaciones canceladas."}
+{"id": "22187239", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "El banco bloquea un pago que él autoriza."}
+{"id": "21983563", "split": "reserva", "sample": "al azar", "core": ["12 CFR 1026.13", "12 CFR 1026.12"], "related": [], "note": "Pedido no recibido."}
+{"id": "22222751", "split": "reserva", "sample": "al azar", "core": [], "related": [], "note": "Cash App cierra la cuenta."}

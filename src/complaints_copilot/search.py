@@ -139,6 +139,9 @@ class Index:
 
 
 def main() -> None:
+    import joblib
+
+    from complaints_copilot import coverage
     from complaints_copilot.classifier import Classifier
 
     text = " ".join(sys.argv[1:])
@@ -149,6 +152,10 @@ def main() -> None:
     vector = encoder([text])
     proba = classifier.predict_proba([text], vector)[0]
     print(f"{classifier.classes[proba.argmax()]} (confianza {proba.max():.0%})\n")
+    without_law = coverage.without_law_probability(joblib.load(coverage.MODEL_PATH), vector)[0]
+    if without_law > coverage.THRESHOLD:
+        print(f"AVISO: quizá ninguna de las cinco normas lo resuelve ({without_law:.0%}). "
+              "Conviene que lo vea una persona.\n")
     laws = law_probabilities(proba, classifier.classes)
     for row in index.search(text, vector[0], laws=laws).iter_rows(named=True):
         print(f"{row['law']} | {row['citation']} | {row['title']}\n  {row['url']}")

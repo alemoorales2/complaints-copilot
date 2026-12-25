@@ -3,8 +3,8 @@
 Sistema que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
 una respuesta con citas. Cuando no está seguro, la escala a una persona.
 
-**Estado:** fase 3 de 4. Hay un clasificador calibrado y un buscador de normativa con una primera
-evaluación; aún no se redactan respuestas.
+**Estado:** fase 3 de 4. Hay un clasificador calibrado, un buscador de normativa y un aviso para
+cuando ninguna norma aplica; aún no se redactan respuestas.
 
 ## Resultados de la referencia
 
@@ -127,26 +127,46 @@ oficiales del CFPB), FCRA y FDCPA.
 Combina BM25 y los mismos embeddings del clasificador (`hybrid`), y da más peso a las normas propias
 del producto según las probabilidades del clasificador, sin descartar ninguna (`hybrid_laws`).
 
-Se evalúa con 60 reclamaciones de mayo elegidas al azar por producto. En 44 hay algún artículo que
-las resuelve. El método se eligió con 21 y se midió con las otras 23. Acierta si algún artículo
-necesario sale entre los primeros:
+Se evalúa con 170 reclamaciones de mayo. Con 110 se eligieron los métodos; las otras 60, una muestra
+al azar, se reservaron para medirlos una sola vez. Acierta si algún artículo necesario sale entre los
+primeros, contando solo los casos en los que alguna norma aplica:
 
-| | Desarrollo, top 5 | Desarrollo, top 10 | Reserva, top 5 | Reserva, top 10 |
+| | Desarrollo (77), top 5 | Desarrollo, top 10 | Reserva (38), top 5 | Reserva, top 10 |
 |---|---|---|---|---|
-| BM25 | 38 % | 67 % | 65 % | 83 % |
-| Embeddings | 62 % | 76 % | 100 % | 100 % |
-| Híbrido | 67 % | 76 % | 91 % | 96 % |
-| **Híbrido con peso por norma** | **67 %** | **90 %** | **96 %** | **100 %** |
+| BM25 | 57 % | 77 % | 53 % | 68 % |
+| Embeddings | 81 % | 91 % | 79 % | 82 % |
+| Híbrido | 75 % | 91 % | 66 % | 79 % |
+| **Híbrido con peso por norma** | **83 %** | **97 %** | **76 %** | **84 %** (IC 95 %: 74-95) |
 
-- Son muy pocos casos: 23 de 23 es compatible con un acierto real de alrededor del 85 %. La reserva
-  salió más fácil que el desarrollo y no permite distinguir el método elegido de los embeddings solos.
-- **Las etiquetas las puso Claude**, antes de construir el buscador, y no las ha revisado nadie. La
-  tabla de normas por producto también es suya, posterior a las etiquetas.
-- Entre los 10 primeros están, de media, el 85 % de los artículos necesarios en la reserva y el 83 %
-  en desarrollo.
-- En 16 de los 60 casos ninguna de las cinco normas resuelve el problema (cierres de cuenta, fondos
-  retenidos, promociones). El buscador devuelve artículos igualmente: aún no sabe decir que no hay.
-- Los casos tienen entre 300 y 1.800 caracteres; no se han probado textos más largos.
+- La primera evaluación, con 23 casos más cortos y equilibrados por producto, daba un 100 % en el
+  top 10. Esta es más realista y la sustituye.
+- Con 38 casos no se puede asegurar que el método elegido sea mejor que los embeddings solos.
+- Entre los 10 primeros están, de media, el 83 % de los artículos necesarios.
+- **Las etiquetas las puso Claude**, leyendo solo la reclamación, y no las ha revisado nadie. Las
+  cifras miden el acuerdo con esas etiquetas, no con un experto. La tabla de normas por producto y las
+  reglas del aviso también son suyas.
+- Los casos tienen entre 100 y 3.000 caracteres, como el 89 % de las reclamaciones de mayo.
+
+### Aviso de que ninguna norma aplica
+
+En 22 de los 60 casos de la reserva ninguna de las cinco normas resuelve el problema: cierres de
+cuenta, fondos retenidos, promociones o contratos. El buscador devuelve artículos igualmente, así que
+un segundo modelo avisa para que lo vea una persona.
+
+Como hay pocos casos etiquetados, aprende del motivo que eligió cada consumidor en 54.450 reclamaciones
+de enero-abril: unos motivos casi nunca tienen norma y otros casi siempre. Al predecir solo usa el texto.
+
+| | Desarrollo | Reserva |
+|---|---|---|
+| Casos sin norma que detecta | 85 % | 77 % (IC 95 %: 58-94) |
+| Avisos de más, en casos con norma | 9 % | 18 % (IC 95 %: 7-31) |
+| AUC | 0,90 | 0,86 (IC 95 %: 0,76-0,94) |
+
+- En desarrollo superó a medir el parecido con la normativa (AUC 0,75) y a aprender solo de los casos
+  etiquetados (0,78).
+- Se le escapan los casos que hablan de un tema cubierto pero quedan fuera por un detalle, como una
+  cuenta de empresa, que Reg E no protege.
+- Avisa en el 34 % de las reclamaciones de mayo.
 
 Los casos están en [eval/search_cases.jsonl](eval/search_cases.jsonl) y las cifras en
 [reports/search.json](reports/search.json). Para probarlo:
@@ -198,6 +218,7 @@ uv run python -m complaints_copilot.classifier
 uv run python -m complaints_copilot.clean_test
 uv run python -m complaints_copilot.credit_reports
 uv run python -m complaints_copilot.regulations
+uv run python -m complaints_copilot.coverage
 uv run python -m complaints_copilot.evaluate_search
 uv run pytest
 ```
@@ -209,5 +230,5 @@ calcula los suyos y tarda más. Si se cortan, al repetirlos continúan por donde
 
 1. ~~Datos y clasificador de referencia~~
 2. ~~Clasificador con embeddings, combinado con la referencia y calibrado~~
-3. Búsqueda de normativa (primera versión hecha) y respuestas con citas, evaluadas por separado
+3. Búsqueda de normativa y aviso de que no hay (hechos) y respuestas con citas, evaluadas por separado
 4. API y demo desplegadas en Azure

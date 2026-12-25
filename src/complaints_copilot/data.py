@@ -14,6 +14,7 @@ COLUMNS = {
     "Date received": "date",
     "Product": "product",
     "Issue": "issue",
+    "Sub-issue": "sub_issue",
     "Company": "company",
     "Consumer complaint narrative": "text",
 }

@@ -44,8 +44,16 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   log-loss en mayo (0,535 sin ninguno; 0,537 en el mejor caso con añadidos).
 
 - Buscador de normativa (`search.py`): BM25 y embeddings, con más peso para las normas propias del
-  producto. Cinco normas: Reg E, Reg X, Reg Z, FCRA y FDCPA. Algún artículo necesario sale entre los
-  10 primeros en 19 de 21 casos de desarrollo y en 23 de 23 reservados.
+  producto. Cinco normas: Reg E, Reg X, Reg Z, FCRA y FDCPA.
+- Aviso de que ninguna norma aplica (`coverage.py`), aprendido del motivo que eligió el consumidor.
+- Evaluación con 170 casos (`eval/search_cases.jsonl`), 60 de ellos reservados y medidos una vez:
+
+| En la reserva | Valor |
+|---|---|
+| Algún artículo necesario entre los 5 primeros | 76 % |
+| Algún artículo necesario entre los 10 primeros | 84 % |
+| Casos sin norma detectados | 77 % (17 de 22) |
+| Avisos de más, en casos con norma | 18 % (7 de 38) |
 
 ## Decisiones
 - **Normativa: Reg E, Reg Z, FCRA, FDCPA y Reg X** (hipotecas, el 7 % de las reclamaciones).
@@ -59,14 +67,16 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   demo tendrá que cargar el modelo de embeddings (298 MB) y PyTorch.
 
 ## Pendiente
-1. Ampliar la evaluación a 100-200 casos y volver a reservar una parte: la actual ya se ha
-   consultado.
-2. Detectar cuándo no hay norma aplicable (16 de los 60 casos).
-3. Redactar respuestas con citas. Falta elegir proveedor de LLM y presupuesto máximo. Propuesta, sin
+1. Redactar respuestas con citas. Falta elegir proveedor de LLM y presupuesto máximo. Propuesta, sin
    decidir: responder en inglés, como las reclamaciones.
-4. API y demo en Azure.
+2. API y demo en Azure.
 
 ## Ojo con esto
+- El buscador falla sobre todo con relatos coloquiales, que no se parecen al lenguaje legal: fraudes
+  y cargos no autorizados en los que no aparece 12 CFR 1005.11. Dos vías sin probar: que un LLM
+  reescriba la consulta en términos legales o reordenar los resultados con otro modelo.
+- La reserva de `eval/search_cases.jsonl` ya se ha consultado: si se cambia el buscador o el aviso
+  por lo visto en ella, hacen falta casos nuevos para volver a medir.
 - Las etiquetas de `eval/search_cases.jsonl` las puso Claude y no habrá revisión humana. Las cifras
   del buscador miden el acuerdo con esas etiquetas, no con un experto.
 - El clasificador que se usa es `models/classifier.joblib` (`Classifier.load()`). `data/` y `models/`
