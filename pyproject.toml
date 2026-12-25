@@ -1,0 +1,31 @@
+[project]
+name = "complaints-copilot"
+version = "0.1.0"
+description = "Copiloto de reclamaciones bancarias: clasificación, búsqueda de normativa y respuestas con citas"
+readme = "README.md"
+authors = [
+    { name = "Alejandro Morales", email = "196574939+alemoorales2@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "scikit-learn>=1.10.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

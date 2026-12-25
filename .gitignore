@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+
+# Los datos y modelos se regeneran con los comandos del README
+data/
+models/

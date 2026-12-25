@@ -1,0 +1,51 @@
+{
+  "sizes": {
+    "train": 67116,
+    "val": 15251,
+    "test": 23741
+  },
+  "val_log_loss_by_alpha": {
+    "0.5": 0.5968363881111145,
+    "0.25": 0.5813575983047485,
+    "0.125": 0.5832681655883789
+  },
+  "chosen_alpha": 0.25,
+  "converged": true,
+  "majority_test": {
+    "accuracy": 0.23503643485952572,
+    "macro_f1": 0.034601325143939654
+  },
+  "test": {
+    "n": 23741,
+    "accuracy": 0.8180363084958511,
+    "accuracy_ci95": [
+      0.8129069963354534,
+      0.8223326734341435
+    ],
+    "macro_f1": 0.727438226711575,
+    "macro_f1_ci95": [
+      0.7170347512663349,
+      0.7377073923339348
+    ],
+    "ece": 0.030230108696083446,
+    "error_at_coverage": {
+      "0.5": 0.04389216512215666,
+      "0.7": 0.07834406402310612,
+      "0.9": 0.13867178359151966,
+      "1.0": 0.18196369150414893
+    },
+    "f1_by_product": {
+      "Checking or savings account": 0.80466047697069,
+      "Credit card": 0.831302116741501,
+      "Credit reporting or other personal consumer reports": 0.6191950464396285,
+      "Debt collection": 0.8806177338191914,
+      "Debt or credit management": 0.4117647058823529,
+      "Money transfer, virtual currency, or money service": 0.6817307692307693,
+      "Mortgage": 0.9383047210300429,
+      "Payday loan, title loan, personal loan, or advance loan": 0.6561135371179039,
+      "Prepaid card": 0.4336842105263158,
+      "Student loan": 0.8998793727382388,
+      "Vehicle loan or lease": 0.8445678033306899
+    }
+  }
+}
