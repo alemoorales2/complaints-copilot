@@ -1,6 +1,6 @@
 # Copiloto de reclamaciones bancarias
 
-Sistema que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
+Sistema RAG que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
 una respuesta con citas. Cuando no está seguro, la escala a una persona.
 
 **Estado:** terminado. El flujo completo está medido y tiene una API y una página de demo que funcionan en
@@ -13,12 +13,29 @@ local. No está desplegado en internet: cada petición gasta crédito de Azure O
 
 Dos reclamaciones reales del archivo público del CFPB, con las respuestas que dio el modelo en la prueba final.
 
+## Cómo funciona
+
+Es un sistema RAG (generación aumentada por recuperación): el modelo no responde de memoria, sino a partir
+de la normativa que encuentra el buscador.
+
+1. **Clasificar:** predice el producto de la reclamación entre 11 categorías.
+2. **Recuperar:** busca en 5.072 fragmentos de cinco normas federales, combinando BM25 y embeddings, y da
+   más peso a las normas propias del producto. Pasa al modelo los 10 artículos más relevantes.
+3. **Generar:** `gpt-5.4-mini` redacta la respuesta y solo puede citar esos artículos.
+4. **Comprobar:** un control sin IA descarta las citas que no son literales y otro modelo avisa si quizá
+   ninguna norma aplica. Si no hay dudas, una segunda llamada a `gpt-5.4-mini` revisa si las normas citadas
+   resuelven la queja.
+5. **Decidir:** el borrador sale como listo o para revisar; si no lo hay, el caso se escala a una persona.
+
+## Cómo usarlo
+
 ```bash
 uv run --env-file .env uvicorn complaints_copilot.api:app
 ```
 
 La demo se abre en <http://localhost:8000>. Antes hay que generar los datos y los modelos
-([cómo reproducirlo](#cómo-reproducirlo)) y tener un `.env` con acceso a Azure OpenAI. También se puede usar desde la terminal:
+([cómo reproducirlo](#cómo-reproducirlo)) y tener un `.env` con acceso a Azure OpenAI. También se puede usar
+desde la terminal:
 
 ```bash
 uv run --env-file .env python -m complaints_copilot.copilot "A debt collector keeps calling after I told them in writing to stop"
