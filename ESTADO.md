@@ -43,7 +43,14 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
 - Descartado: añadir 2.000-15.000 informes de crédito de 2025 al entrenamiento. Cuantos más, peor
   log-loss en mayo (0,535 sin ninguno; 0,537 en el mejor caso con añadidos).
 
+- Buscador de normativa (`search.py`): BM25 y embeddings, con más peso para las normas propias del
+  producto. Cinco normas: Reg E, Reg X, Reg Z, FCRA y FDCPA. Algún artículo necesario sale entre los
+  10 primeros en 19 de 21 casos de desarrollo y en 23 de 23 reservados.
+
 ## Decisiones
+- **Normativa: Reg E, Reg Z, FCRA, FDCPA y Reg X** (hipotecas, el 7 % de las reclamaciones).
+- **El producto predicho solo da más peso a unas normas, nunca filtra:** el clasificador falla con
+  confianza alta en las categorías pequeñas.
 - **Python, sin Rust.** El tiempo se irá en el modelo y en las llamadas al LLM.
 - **Azure solo para desplegar.** Hay cuenta Azure for Students; falta iniciar sesión.
 - **Reparto por fecha:** entreno enero-abril, validación mayo, prueba junio-julio.
@@ -52,19 +59,24 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   demo tendrá que cargar el modelo de embeddings (298 MB) y PyTorch.
 
 ## Pendiente
-1. RAG: reunir la normativa, buscar en ella y responder con citas.
-   Antes de empezar hay que confirmar (propuesta, sin decidir):
-   - Normativa: federal de EE. UU., empezando por Reg E, Reg Z, FCRA y FDCPA.
-   - Idioma de las respuestas: inglés, como las reclamaciones.
-   - LLM: falta elegir proveedor y presupuesto máximo.
-2. Evaluación del RAG, con 100-200 casos etiquetados a mano.
-3. API y demo en Azure.
+1. Ampliar la evaluación a 100-200 casos y volver a reservar una parte: la actual ya se ha
+   consultado.
+2. Detectar cuándo no hay norma aplicable (16 de los 60 casos).
+3. Redactar respuestas con citas. Falta elegir proveedor de LLM y presupuesto máximo. Propuesta, sin
+   decidir: responder en inglés, como las reclamaciones.
+4. API y demo en Azure.
 
 ## Ojo con esto
+- Las etiquetas de `eval/search_cases.jsonl` las puso Claude y no habrá revisión humana. Las cifras
+  del buscador miden el acuerdo con esas etiquetas, no con un experto.
 - El clasificador que se usa es `models/classifier.joblib` (`Classifier.load()`). `data/` y `models/`
   no se suben a Git: se regeneran con los comandos del README.
-- En la prueba limpia, gestión de deudas baja a F1 0,28 e informes de crédito a 0,54: conviene
-  escalar esas predicciones con más facilidad.
+- En la prueba limpia, gestión de deudas baja a F1 0,28 e informes de crédito a 0,54. En gestión de
+  deudas, escalar esas predicciones no lo arregla: casi siempre son correctas, pero solo se detecta
+  el 17 % de los casos (29 % en mayo). Los demás salen sobre todo como cobro de deudas, un 40 % con
+  confianza de 0,8 o más.
+- Si cambia el texto de la normativa, sus embeddings se recalculan solos en una carpeta nueva; la
+  anterior se puede borrar.
 - Gestión de deudas (F1 0,41) y tarjetas prepago (0,43) van mal: tienen pocos ejemplos.
 - La media se probó después de ver el empate. Ni ella ni su calibración están evaluadas en
   junio-julio, a propósito.

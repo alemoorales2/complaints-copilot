@@ -3,8 +3,8 @@
 Sistema que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
 una respuesta con citas. Cuando no está seguro, la escala a una persona.
 
-**Estado:** fase 2 de 4. Hay datos limpios y un clasificador elegido y calibrado; aún no hay RAG ni
-LLM.
+**Estado:** fase 3 de 4. Hay un clasificador calibrado y un buscador de normativa con una primera
+evaluación; aún no se redactan respuestas.
 
 ## Resultados de la referencia
 
@@ -118,9 +118,51 @@ entrenamientos no convergían, y la conclusión fue la misma.
 
 Todas las cifras están en [reports/credit_reports.json](reports/credit_reports.json).
 
+## Buscador de normativa
+
+Dada una reclamación, devuelve los artículos aplicables con su cita y su enlace. Cubre cinco normas
+federales, 162 artículos en 5.072 fragmentos: Reg E, Reg X y Reg Z (con las interpretaciones
+oficiales del CFPB), FCRA y FDCPA.
+
+Combina BM25 y los mismos embeddings del clasificador (`hybrid`), y da más peso a las normas propias
+del producto según las probabilidades del clasificador, sin descartar ninguna (`hybrid_laws`).
+
+Se evalúa con 60 reclamaciones de mayo elegidas al azar por producto. En 44 hay algún artículo que
+las resuelve. El método se eligió con 21 y se midió con las otras 23. Acierta si algún artículo
+necesario sale entre los primeros:
+
+| | Desarrollo, top 5 | Desarrollo, top 10 | Reserva, top 5 | Reserva, top 10 |
+|---|---|---|---|---|
+| BM25 | 38 % | 67 % | 65 % | 83 % |
+| Embeddings | 62 % | 76 % | 100 % | 100 % |
+| Híbrido | 67 % | 76 % | 91 % | 96 % |
+| **Híbrido con peso por norma** | **67 %** | **90 %** | **96 %** | **100 %** |
+
+- Son muy pocos casos: 23 de 23 es compatible con un acierto real de alrededor del 85 %. La reserva
+  salió más fácil que el desarrollo y no permite distinguir el método elegido de los embeddings solos.
+- **Las etiquetas las puso Claude**, antes de construir el buscador, y no las ha revisado nadie. La
+  tabla de normas por producto también es suya, posterior a las etiquetas.
+- Entre los 10 primeros están, de media, el 85 % de los artículos necesarios en la reserva y el 83 %
+  en desarrollo.
+- En 16 de los 60 casos ninguna de las cinco normas resuelve el problema (cierres de cuenta, fondos
+  retenidos, promociones). El buscador devuelve artículos igualmente: aún no sabe decir que no hay.
+- Los casos tienen entre 300 y 1.800 caracteres; no se han probado textos más largos.
+
+Los casos están en [eval/search_cases.jsonl](eval/search_cases.jsonl) y las cifras en
+[reports/search.json](reports/search.json). Para probarlo:
+
+```bash
+uv run python -m complaints_copilot.search "A debt collector keeps texting me after I asked them in writing to stop"
+```
+
 ## Datos
 
-Los textos vienen del [archivo oficial del CFPB](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/),
+La normativa viene de [eCFR](https://www.ecfr.gov/), a 22 de diciembre de 2026, y del
+[U.S. Code](https://uscode.house.gov/), vigente a 17 de diciembre de 2026 (salvo la ley 119-155, que
+la fuente aún no incorpora). Quedan fuera los apéndices, casi todos formularios modelo. Los enlaces
+de FCRA y FDCPA llevan a la edición anual de GovInfo, que puede ir por detrás del texto usado.
+
+Los textos de las reclamaciones vienen del [archivo oficial del CFPB](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/),
 el regulador financiero de consumo de EE. UU. El CFPB
 [dejó de publicar los textos](https://www.consumerfinancemonitor.com/2026/08/18/cfpb-ends-publication-of-consumer-complaint-narratives-and-data-visualizations/)
 en agosto de 2026, pero mantiene los ya publicados.
@@ -130,6 +172,9 @@ aparecía 1.744 veces, y repetirla en entrenamiento y prueba habría inflado el 
 
 ## Limitaciones
 
+- **No es asesoramiento legal,** y faltan normas que aparecen en las reclamaciones, como Reg CC
+  (disponibilidad de fondos), Reg DD (cuentas de ahorro), Reg F y Reg V, que desarrollan FDCPA y
+  FCRA, y las leyes estatales.
 - **Sesgo de selección:** los informes de crédito son el 91 % de las reclamaciones de la muestra,
   pero solo el 0,1 % de ellas trae texto. El modelo no representa el volumen real.
 - **Etiquetas con ruido:** el producto lo elige el consumidor, no un experto.
@@ -152,6 +197,8 @@ uv run python -m complaints_copilot.compare
 uv run python -m complaints_copilot.classifier
 uv run python -m complaints_copilot.clean_test
 uv run python -m complaints_copilot.credit_reports
+uv run python -m complaints_copilot.regulations
+uv run python -m complaints_copilot.evaluate_search
 uv run pytest
 ```
 
@@ -162,5 +209,5 @@ calcula los suyos y tarda más. Si se cortan, al repetirlos continúan por donde
 
 1. ~~Datos y clasificador de referencia~~
 2. ~~Clasificador con embeddings, combinado con la referencia y calibrado~~
-3. Búsqueda de normativa y respuestas con citas, evaluadas por separado
+3. Búsqueda de normativa (primera versión hecha) y respuestas con citas, evaluadas por separado
 4. API y demo desplegadas en Azure

@@ -5,6 +5,7 @@ textos ya publicados siguen disponibles, por periodos, en:
 https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/
 """
 
+import gzip
 import shutil
 import urllib.request
 import zipfile
@@ -31,19 +32,25 @@ FILES_2025 = [
 RAW_DIR = Path("data/raw")
 
 
-def download(name: str, raw_dir: Path = RAW_DIR) -> Path:
-    """Descarga un fichero si no está ya; nunca deja un zip a medias con su nombre final."""
-    target = raw_dir / name
+def fetch(url: str, target: Path) -> Path:
+    """Descarga un fichero si no está ya; nunca lo deja a medias con su nombre final."""
     if target.exists():
         return target
     partial = target.with_suffix(".part")
-    with urllib.request.urlopen(BASE_URL + name, timeout=60) as response, partial.open("wb") as out:
-        shutil.copyfileobj(response, out)
-    if not zipfile.is_zipfile(partial):
+    # eCFR rechaza las peticiones que no aceptan compresión.
+    request = urllib.request.Request(url, headers={"Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as out:
+        compressed = response.headers.get("Content-Encoding") == "gzip"
+        shutil.copyfileobj(gzip.GzipFile(fileobj=response) if compressed else response, out)
+    if target.suffix == ".zip" and not zipfile.is_zipfile(partial):
         partial.unlink()
-        raise ValueError(f"{name} no es un zip válido")
+        raise ValueError(f"{target.name} no es un zip válido")
     partial.rename(target)
     return target
+
+
+def download(name: str, raw_dir: Path = RAW_DIR) -> Path:
+    return fetch(BASE_URL + name, raw_dir / name)
 
 
 def main() -> None:
