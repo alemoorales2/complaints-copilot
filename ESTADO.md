@@ -2,16 +2,12 @@
 
 Actualizado el 25 de diciembre de 2026.
 
-## Por dónde seguir
-**Siguiente paso: desplegar en Azure.** La API y la demo ya funcionan en local. Antes de escribir nada,
-mirar opciones y coste, que tiene que salir del crédito de estudiante. Hay que resolver:
+## Proyecto cerrado
+Las cuatro fases están hechas: datos y clasificador, embeddings, normativa con respuestas citadas, y API con
+página de demo. Funciona en local y no se despliega: publicarlo exigiría contraseña, límite de uso y pagar
+el servidor y el modelo, y no mejoraría el sistema.
 
-- **Acceso y gasto:** la API no tiene contraseña ni límite de uso, y cada petición cuesta unos 0,007 €.
-- **Peso:** PyTorch, el modelo de embeddings (298 MB) y los ficheros de `data/` y `models/`, que no están
-  en Git. Convendría que la imagen llevara solo la normativa, sus embeddings y los modelos finales.
-- **Docker y la CLI de Azure** no están instalados en el Mac.
-
-**Estado del código:** todo está en `main`, también en GitHub. Pasan los 85 tests.
+**Estado del código:** todo está en `main`. Pasan los 85 tests.
 
 ```bash
 uv run pytest -q
@@ -109,18 +105,17 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
 - **El producto predicho solo da más peso a unas normas, nunca filtra:** el clasificador falla con
   confianza alta en las categorías pequeñas.
 - **Python, sin Rust.** El tiempo se irá en el modelo y en las llamadas al LLM.
-- **Los LLM también se llaman en Azure,** con el crédito de Azure for Students: 90 € a 25 de
-  diciembre de 2026, que caducan el 21 de marzo de 2027. Recurso `complaints-copilot-oai` (grupo
-  `complaints-copilot`, Polonia), con `gpt-5-mini`, `gpt-5.4-mini` y `gpt-5.4` desplegados con pago
-  por uso.
+- **Los LLM se llaman en Azure OpenAI,** con pago por uso.
+- **No se despliega.** Se miró Azure Container Apps: la aplicación necesita unos 1,3 GB de memoria en CPU.
 - **Reparto por fecha:** entreno enero-abril, validación mayo, prueba junio-julio.
 - **El modelo se elige por log-loss en validación,** porque la confianza decide qué se escala.
 - **Se adopta la media calibrada.** Mejora a TF-IDF también con los dos calibrados. A cambio, la
   demo tendrá que cargar el modelo de embeddings (298 MB) y PyTorch.
 
-## Pendiente
-1. Desplegar la API y la demo en Azure (ver «Por dónde seguir»).
-2. Opcional: que se escale menos cuando hay norma. Exige casos nuevos para volver a medir.
+## Si se retoma
+- Que se escale menos cuando hay norma. Exige casos nuevos para volver a medir.
+- Si se despliega: contraseña, límite de uso y PyTorch para CPU, que en Linux trae por defecto varios GB
+  para GPU.
 
 ## Ojo con esto
 - El fallo grave que queda (21914574) aplica reglas de tarjetas de crédito a un préstamo.
@@ -131,8 +126,6 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
 - `gpt-5.4-mini` tiene un límite de 150.000 tokens por minuto: medir 160 casos lleva varios minutos.
 - «Lista» solo garantiza que las citas son literales; nadie comprueba si la explicación legal es
   correcta. Al descartar una cita, la frase que se apoyaba en ella sigue en el texto.
-- La cuenta de estudiante no deja usar Claude en Azure ni crear un segundo recurso de Azure OpenAI
-  en Suecia, donde ya está el de otro proyecto (`fintrack-model`): no tocarlo.
 - La clave de Azure va en `.env`, que no se sube a Git.
 - `gpt-5.4` tiene un límite de 100.000 tokens por minuto y Azure cuenta también la salida máxima:
   caben unas 10 llamadas por minuto.
@@ -159,4 +152,3 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   exigiría meses anteriores a junio de 2025 y entrenar solo con datos previos a ellos.
 - En 2025 los informes de crédito eran el 48 % de los textos y en 2026 son el 2 %: el CFPB casi dejó
   de publicarlos en enero. La prueba limpia los reduce al 2 % para poder comparar.
-- Docker y la CLI de Azure no están instalados en el Mac.

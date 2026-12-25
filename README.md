@@ -3,14 +3,22 @@
 Sistema que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
 una respuesta con citas. Cuando no está seguro, la escala a una persona.
 
-**Estado:** fase 4 de 4 en curso. El flujo completo está medido y tiene una API y una página de demo que
-funcionan en local. Falta desplegarlas en Azure.
+**Estado:** terminado. El flujo completo está medido y tiene una API y una página de demo que funcionan en
+local. No está desplegado en internet: cada petición gasta crédito de Azure OpenAI.
+
+<p>
+  <img src="docs/demo-lista.png" width="49%" align="top" alt="Una reclamación por cargos no autorizados: borrador listo para aprobar, con la respuesta y las normas citadas">
+  <img src="docs/demo-escalar.png" width="49%" align="top" alt="Una reclamación por el cierre de una cuenta: sin borrador, tiene que verla una persona">
+</p>
+
+Dos reclamaciones reales del archivo público del CFPB, con las respuestas que dio el modelo en la prueba final.
 
 ```bash
 uv run --env-file .env uvicorn complaints_copilot.api:app
 ```
 
-La demo se abre en <http://localhost:8000>. También se puede usar desde la terminal:
+La demo se abre en <http://localhost:8000>. Antes hay que generar los datos y los modelos
+([cómo reproducirlo](#cómo-reproducirlo)) y tener un `.env` con acceso a Azure OpenAI. También se puede usar desde la terminal:
 
 ```bash
 uv run --env-file .env python -m complaints_copilot.copilot "A debt collector keeps calling after I told them in writing to stop"
@@ -299,7 +307,7 @@ La primera orden solo estima el coste.
   legal.
 - Admite hasta 3.000 caracteres, lo más largo con lo que se ha medido.
 - La aplicación no guarda ni registra las reclamaciones, pero el texto se envía a Azure OpenAI.
-- **No está lista para publicarse:** no tiene contraseña ni límite de uso, y cada petición gasta crédito.
+- **Es para uso local:** no tiene contraseña ni límite de uso, y cada petición gasta crédito.
 - Tarda unos segundos en arrancar, porque carga los modelos. Necesita `data/`, `models/` y `.env`.
 
 ## Datos
@@ -353,9 +361,9 @@ uv run pytest
 El paso de embeddings descarga 298 MB y tarda unos 25 minutos en un Mac con chip M5; la prueba limpia
 calcula los suyos y tarda más. Si se cortan, al repetirlos continúan por donde iban.
 
-## Próximas fases
+## Fases
 
-1. ~~Datos y clasificador de referencia~~
-2. ~~Clasificador con embeddings, combinado con la referencia y calibrado~~
-3. ~~Búsqueda de normativa, aviso de que no hay, respuestas con citas y evaluación del conjunto~~
-4. API y demo (hechas en local); falta desplegarlas en Azure
+1. Datos y clasificador de referencia
+2. Clasificador con embeddings, combinado con la referencia y calibrado
+3. Búsqueda de normativa, aviso de que no hay, respuestas con citas y evaluación del conjunto
+4. API y página de demo en local
