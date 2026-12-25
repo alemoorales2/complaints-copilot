@@ -3,8 +3,14 @@
 Sistema que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
 una respuesta con citas. Cuando no está seguro, la escala a una persona.
 
-**Estado:** fase 3 de 4. El flujo completo funciona en local: clasifica, busca la normativa, redacta
-con citas comprobadas y escala cuando toca. Faltan medirlo entero, la API y la demo.
+**Estado:** fase 4 de 4 en curso. El flujo completo está medido y tiene una API y una página de demo que
+funcionan en local. Falta desplegarlas en Azure.
+
+```bash
+uv run --env-file .env uvicorn complaints_copilot.api:app
+```
+
+La demo se abre en <http://localhost:8000>. También se puede usar desde la terminal:
 
 ```bash
 uv run --env-file .env python -m complaints_copilot.copilot "A debt collector keeps calling after I told them in writing to stop"
@@ -12,8 +18,8 @@ uv run --env-file .env python -m complaints_copilot.copilot "A debt collector ke
 
 | Estado | Cuándo |
 |---|---|
-| Lista | Hay borrador y todas las citas son literales |
-| Revisar | Hay borrador, pero se descartó alguna cita o quizá ninguna norma aplica |
+| Lista | Hay borrador, todas las citas son literales y un segundo control cree que resuelven la queja |
+| Revisar | Hay borrador, pero se descartó alguna cita, quizá ninguna norma aplica o las citadas quizá no resuelven la queja |
 | Escalar | Sin borrador: ninguna norma lo resuelve o ninguna cita es literal |
 
 Las citas que no coinciden palabra por palabra con la normativa nunca se muestran. «Lista» no
@@ -223,6 +229,79 @@ uv run --env-file .env python -m complaints_copilot.compare_llms --run
 
 La primera orden solo estima el coste; la segunda llama a los modelos.
 
+## El flujo completo
+
+Se mide con 160 reclamaciones de mayo al azar, distintas de todas las anteriores: 92 con norma aplicable
+y 68 sin ella. Los objetivos se fijaron antes de leerlas y la prueba se lanzó una sola vez.
+
+| | Objetivo | Resultado |
+|---|---|---|
+| Sin norma que salen como «lista», el fallo grave | margen por debajo del 10 % | **1 de 68** (IC 95 %: 0-8) |
+| Con norma que citan un artículo necesario | 60 % como mínimo | **80 %** (IC 95 %: 71-88) |
+| Con norma que se escalan | 25 % como mucho | **14 %** (IC 95 %: 8-23) |
+| Con norma que salen como «lista» | 40 % como mínimo | **47 %** (IC 95 %: 36-57) |
+
+| | Lista | Revisar | Escalar |
+|---|---|---|---|
+| Con norma (92) | 43 | 36 | 13 |
+| Sin norma (68) | 1 | 4 | 63 |
+
+- Se cumplen los cuatro objetivos, y el margen del fallo grave queda por primera vez por debajo del 10 %.
+- El 28 % de las reclamaciones sale como «lista» (44), y 42 de ellas citan un artículo necesario.
+- El fallo grave que queda es un tratamiento financiado: el modelo aplicó reglas de tarjetas de crédito a
+  un préstamo.
+- Cuesta 6,7 € por cada 1.000 reclamaciones. El modelo tarda 3 segundos (mediana), y 6 cuando interviene
+  el revisor.
+- Las etiquetas las puso Claude antes de ver los resultados, y no las ha revisado nadie.
+
+### El revisor
+
+Dos tandas anteriores, de 60 y 80 casos, midieron el flujo sin revisor: 2 de los 48 casos sin norma
+salían como «lista», con citas literales de reglas que trataban del tema pero no lo resolvían. Bajar el
+umbral del aviso no lo arreglaba. Se añadió una segunda llamada al modelo que lee la reclamación y las
+normas citadas, sin ver el borrador, y puede pasar un «lista» a «revisar».
+
+Se eligió entre siete variantes con los casos ya vistos. `gpt-5.4` frenaba más borradores sin norma,
+pero marcaba el 40 % de los buenos.
+
+| En los 160 casos nuevos | Sin revisor | Con revisor |
+|---|---|---|
+| Sin norma que salen como «lista» | 2 de 68 | 1 de 68 |
+| «Lista» que cita un artículo necesario | 50 de 56 (89 %) | 42 de 44 (95 %) |
+| Con norma que salen como «lista» | 54 de 92 | 43 de 92 |
+
+- **Su efecto sobre el fallo grave no está demostrado:** pasar de 2 a 1 puede ser azar. En las dos tandas
+  anteriores quitó los 2 que había, pero se eligió con ellas.
+- De los 12 borradores que marcó, 4 no citaban un artículo necesario y 8 sí: se revisan sin hacer falta.
+- Se mantiene porque ese error solo cuesta trabajo a una persona. Añade 0,8 € por cada 1.000
+  reclamaciones.
+
+Las cifras están en [reports/flow.json](reports/flow.json) y los casos en
+[eval/flow_cases.jsonl](eval/flow_cases.jsonl). Repetirlo con los 300 casos cuesta 2 €:
+
+```bash
+uv run python -m complaints_copilot.evaluate_flow
+uv run --env-file .env python -m complaints_copilot.evaluate_flow --run
+```
+
+La primera orden solo estima el coste.
+
+## API y demo
+
+| Ruta | Qué hace |
+|---|---|
+| `POST /api/complaints` | Recibe `{"text": "..."}` y devuelve estado, producto, borrador, citas y motivos |
+| `GET /api/health` | Responde cuando los modelos ya están cargados |
+| `GET /` | Página de demo |
+| `GET /docs` | Documentación de la API |
+
+- La página presenta siempre la respuesta como un borrador que aprueba una persona, no como asesoramiento
+  legal.
+- Admite hasta 3.000 caracteres, lo más largo con lo que se ha medido.
+- La aplicación no guarda ni registra las reclamaciones, pero el texto se envía a Azure OpenAI.
+- **No está lista para publicarse:** no tiene contraseña ni límite de uso, y cada petición gasta crédito.
+- Tarda unos segundos en arrancar, porque carga los modelos. Necesita `data/`, `models/` y `.env`.
+
 ## Datos
 
 La normativa viene de [eCFR](https://www.ecfr.gov/), a 22 de diciembre de 2026, y del
@@ -278,6 +357,5 @@ calcula los suyos y tarda más. Si se cortan, al repetirlos continúan por donde
 
 1. ~~Datos y clasificador de referencia~~
 2. ~~Clasificador con embeddings, combinado con la referencia y calibrado~~
-3. Búsqueda de normativa, aviso de que no hay y respuestas con citas (hechos); falta evaluar el
-   conjunto
-4. API y demo desplegadas en Azure
+3. ~~Búsqueda de normativa, aviso de que no hay, respuestas con citas y evaluación del conjunto~~
+4. API y demo (hechas en local); falta desplegarlas en Azure

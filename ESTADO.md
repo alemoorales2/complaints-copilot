@@ -3,25 +3,19 @@
 Actualizado el 25 de diciembre de 2026.
 
 ## Por dónde seguir
-**Siguiente paso: medir el flujo completo** (`copilot.py`). Solo se ha probado entero con cuatro
-quejas inventadas. No existe todavía un script para medirlo.
+**Siguiente paso: desplegar en Azure.** La API y la demo ya funcionan en local. Antes de escribir nada,
+mirar opciones y coste, que tiene que salir del crédito de estudiante. Hay que resolver:
 
-- **Con qué:** los 60 casos con `split` "reserva" de `eval/search_cases.jsonl` (38 con norma y 22
-  sin ella). El LLM no los ha visto; el buscador y el aviso ya se midieron con ellos, así que esta
-  cifra no es del todo limpia. Lo más fiable sería etiquetar 60 reclamaciones nuevas de mayo al azar
-  antes de mirar ningún resultado, con el criterio de `evaluate_search.py`.
-- **Qué medir:** cuántas salen "lista", "revisar" y "escalar"; en las que no tienen norma, cuántas
-  acaban en "lista" (el fallo grave); en las que la tienen, cuántas citan un artículo de `core` y
-  cuántas se escalan de más; citas descartadas, coste y segundos.
-- **Cómo:** fijar método y criterio de éxito antes de lanzar, y no ajustar nada con lo que salga.
-  `compare_llms.py` ya guarda las respuestas, estima el coste y aplica un tope: se puede reutilizar.
-- **Coste:** unos 0,40 € del crédito de estudiante para 60 casos. Avisar del coste antes de lanzar.
+- **Acceso y gasto:** la API no tiene contraseña ni límite de uso, y cada petición cuesta unos 0,007 €.
+- **Peso:** PyTorch, el modelo de embeddings (298 MB) y los ficheros de `data/` y `models/`, que no están
+  en Git. Convendría que la imagen llevara solo la normativa, sus embeddings y los modelos finales.
+- **Docker y la CLI de Azure** no están instalados en el Mac.
 
-**Estado del código:** todo está en la rama `buscador-normativa`, sin subir a GitHub ni fusionar con
-`main`. Pasan los 67 tests.
+**Estado del código:** todo está en `main`, también en GitHub. Pasan los 85 tests.
 
 ```bash
 uv run pytest -q
+uv run --env-file .env uvicorn complaints_copilot.api:app  # demo en http://localhost:8000
 uv run --env-file .env python -m complaints_copilot.copilot "texto de la reclamación, en inglés"
 ```
 
@@ -85,12 +79,32 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   `gpt-5.4` escalan 9 de 10; citan algún artículo necesario en 15 y 18 de 20.
 - Flujo completo (`copilot.py`, `Copilot.load().respond(texto)`): clasifica, busca, redacta y
   comprueba las citas. Devuelve "lista", "revisar" o "escalar".
+- Revisor (`review.py`): una segunda llamada a `gpt-5.4-mini` que lee la reclamación y las normas
+  citadas, sin el borrador, y puede pasar un "lista" a "revisar". Se eligió entre siete variantes con
+  casos ya vistos.
+- Medición final (`evaluate_flow.py`, `reports/flow.json`) con la tanda 3 de `eval/flow_cases.jsonl`,
+  160 reclamaciones nuevas. Los objetivos se fijaron antes de leerlas:
+
+| | Objetivo | Resultado (IC 95 %) |
+|---|---|---|
+| Sin norma que salen como "lista" | margen por debajo del 10 % | 1 de 68 (0-8 %) |
+| Con norma que citan un artículo necesario | 60 % como mínimo | 80 % (71-88) |
+| Con norma que se escalan | 25 % como mucho | 14 % (8-23) |
+| Con norma que salen como "lista" | 40 % como mínimo | 47 % (36-57) |
+
+  Salen 44 "lista", 40 "revisar" y 76 "escalar". De las 44 "lista", 42 citan un artículo necesario.
+- Las tandas 1 y 2 (140 casos) midieron el flujo sin revisor: 2 de 48 sin norma salían como "lista".
+- API con FastAPI (`api.py`) y página de demo (`static/index.html`), probadas en local con el modelo real:
+  los tres estados, móvil, modo claro y oscuro, peticiones a la vez y servidor caído.
 
 ## Decisiones
-- **LLM: `gpt-5.4-mini`** (6 € por 1.000 respuestas), que responde en inglés, como las reclamaciones.
+- **LLM: `gpt-5.4-mini`** (6,7 € por 1.000 reclamaciones, 0,8 de ellos del revisor), que responde en inglés, como las reclamaciones.
 - **El aviso de que no hay norma no bloquea:** marca el borrador para revisar. Con las 30 respuestas
   guardadas, bloquear detectaba 10 de 10 casos sin norma en vez de 9, pero escalaba 5 de 20 con
   norma en vez de 3.
+- **El revisor se mantiene aunque su efecto no esté demostrado:** en los casos nuevos el fallo grave pasa
+  de 2 a 1 de 68. A cambio, 8 de los 12 borradores que marcó eran buenos. Equivocarse así solo cuesta
+  trabajo a una persona.
 - **Normativa: Reg E, Reg Z, FCRA, FDCPA y Reg X** (hipotecas, el 7 % de las reclamaciones).
 - **El producto predicho solo da más peso a unas normas, nunca filtra:** el clasificador falla con
   confianza alta en las categorías pequeñas.
@@ -105,10 +119,16 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   demo tendrá que cargar el modelo de embeddings (298 MB) y PyTorch.
 
 ## Pendiente
-1. Medir el flujo completo (ver «Por dónde seguir»).
-2. API y demo en Azure, que debe presentar la respuesta como borrador y no como asesoramiento legal.
+1. Desplegar la API y la demo en Azure (ver «Por dónde seguir»).
+2. Opcional: que se escale menos cuando hay norma. Exige casos nuevos para volver a medir.
 
 ## Ojo con esto
+- El fallo grave que queda (21914574) aplica reglas de tarjetas de crédito a un préstamo.
+- Cuando se escala de más, casi siempre es porque el LLM decide que el artículo encontrado no resuelve la
+  queja: 17 de 21 casos en las tandas 1 y 2.
+- Las tres tandas de `eval/flow_cases.jsonl` ya se han consultado: si se cambia algo del flujo por lo
+  visto en ellas, hacen falta casos nuevos.
+- `gpt-5.4-mini` tiene un límite de 150.000 tokens por minuto: medir 160 casos lleva varios minutos.
 - «Lista» solo garantiza que las citas son literales; nadie comprueba si la explicación legal es
   correcta. Al descartar una cita, la frase que se apoyaba en ella sigue en el texto.
 - La cuenta de estudiante no deja usar Claude en Azure ni crear un segundo recurso de Azure OpenAI
