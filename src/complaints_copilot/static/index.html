@@ -7,100 +7,99 @@
 <title>Copiloto de reclamaciones bancarias</title>
 <link rel="icon" href="data:,">
 <style>
+  /* Todo va en blanco y negro: el color se reserva para el estado del resultado. */
   :root {
-    --ground: #f3f5f6; --surface: #ffffff; --ink: #18242c; --muted: #55646e; --line: #d3dbe0;
-    --accent: #0b5a75; --accent-ink: #ffffff;
-    --lista: #1d6b45; --revisar: #8a5300; --escalar: #a1322b;
-    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-    --serif: ui-serif, Charter, Georgia, serif;
+    --ground: #ffffff; --ink: #1b1b1b; --muted: #5e5e5e; --line: #d9d9d9; --field: #858585;
+    --lista: #14532d; --lista-ground: #e3f2e7;
+    --revisar: #5c3b00; --revisar-ground: #fcefcd;
+    --escalar: #7a1f17; --escalar-ground: #f9e4e1;
+    --error: var(--ink); --error-ground: #efefef;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #11181c; --surface: #19232a; --ink: #e6edf0; --muted: #9db0ba; --line: #32414a;
-      --accent: #7cc4de; --accent-ink: #0c1a20;
-      --lista: #7fd0a3; --revisar: #ecb765; --escalar: #f0968e;
+      --ground: #181818; --ink: #ececec; --muted: #a9a9a9; --line: #3a3a3a; --field: #7d7d7d;
+      --lista: #bfe8cb; --lista-ground: #1d3626;
+      --revisar: #f5d999; --revisar-ground: #3d3013;
+      --escalar: #f7c5be; --escalar-ground: #45221e;
+      --error-ground: #2b2b2b;
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 var(--sans); }
-  .wrap { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-  header { margin-bottom: 1.75rem; }
-  h1 { margin: 0 0 .35rem; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
-  header p { margin: 0; color: var(--muted); max-width: 62ch; }
-  main { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
-  @media (max-width: 52rem) { main { grid-template-columns: minmax(0, 1fr); } }
-  h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
-  h3 { margin: 1.5rem 0 .5rem; font-size: .95rem; }
-  label { display: block; font-weight: 600; margin-bottom: .4rem; }
-  textarea {
-    width: 100%; min-height: 15rem; padding: .8rem .9rem; resize: vertical;
-    font: inherit; color: inherit; background: var(--surface);
-    border: 1px solid var(--muted); border-radius: 6px;
+  html { scrollbar-gutter: stable; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .page { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+  h2 { font-size: 1.25rem; line-height: 1.3; }
+  h3, label { font-size: 1rem; font-weight: 600; }
+  header p { margin-top: .5rem; color: var(--muted); text-wrap: pretty; }
+  form { margin-top: 2.5rem; }
+  .small { font-size: .875rem; color: var(--muted); }
+
+  textarea, .draft {
+    width: 100%; padding: .9rem 1rem; border: 1px solid var(--field); border-radius: 4px;
+    background: transparent; color: inherit; font: inherit; line-height: 1.6;
   }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .hint { display: flex; justify-content: space-between; gap: 1rem; margin: .35rem 0 1rem; color: var(--muted); font-size: .875rem; }
-  .hint span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  button { font: inherit; cursor: pointer; border-radius: 6px; }
-  .send { padding: .65rem 1.2rem; font-weight: 600; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); }
-  .send:disabled { opacity: .55; cursor: default; }
-  .examples { margin-top: 1.75rem; }
-  .examples p { margin: 0 0 .5rem; font-size: .875rem; color: var(--muted); }
-  .examples ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .examples button { padding: .4rem .75rem; color: var(--accent); background: transparent; border: 1px solid var(--line); font-size: .9rem; text-align: left; }
-  .examples button:hover { border-color: var(--accent); }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem 1.5rem 1.6rem; min-height: 15rem; }
-  .stale { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px solid var(--revisar); border-radius: 6px; }
-  .stale[hidden] { display: none; }
-  .empty { color: var(--muted); margin: 0; max-width: 46ch; }
-  .status { margin: 0; font-size: 1.3rem; line-height: 1.25; color: var(--tone); }
-  .meaning { margin: .3rem 0 0; }
-  .reasons { margin: .75rem 0 0; padding-left: 1.2rem; }
-  .product { margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .925rem; }
-  .product strong { color: var(--ink); font-weight: 600; }
-  .draft { white-space: pre-line; max-width: 65ch; font: 1.075rem/1.6 var(--serif); overflow-wrap: anywhere; }
-  .cites { list-style: none; margin: 0; padding: 0; }
-  .cites li { padding: .75rem 0; border-top: 1px solid var(--line); }
-  .cites a { color: var(--accent); font-weight: 600; }
-  .cites q + q { margin-top: .5rem; }
-  .cites q { display: block; margin-top: .3rem; font: 1rem/1.5 var(--serif); quotes: "“" "”"; overflow-wrap: anywhere; }
-  .notice { margin: 1.5rem 0 0; font-size: .875rem; color: var(--muted); max-width: 65ch; }
-  .copy { padding: .35rem .75rem; margin-top: .75rem; color: var(--accent); background: transparent; border: 1px solid var(--line); font-size: .9rem; }
-  .copy:hover { border-color: var(--accent); }
-  .bar { height: 3px; margin-top: 1rem; background: var(--line); overflow: hidden; }
-  .bar::after { content: ""; display: block; width: 35%; height: 100%; background: var(--accent); animation: slide 1.4s ease-in-out infinite; }
-  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+  textarea { display: block; margin-top: .6rem; min-height: 11rem; max-height: 32rem; field-sizing: content; resize: vertical; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  h2:focus { outline: none; }
+
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .send { padding: .65rem 1.25rem; border: 0; border-radius: 4px; background: var(--ink); color: var(--ground); font-weight: 600; }
+  .send:hover { opacity: .85; }
+  .send:disabled { opacity: .5; cursor: default; }
+  .link { padding: .25rem 0; border: 0; background: none; text-align: left; }
+  .link, a { color: inherit; text-decoration: underline; text-decoration-color: var(--field); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .link:hover, a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .limit:not(:empty) { margin-top: .5rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; margin-top: 1rem; }
+  .examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.1rem; font-size: .9375rem; }
+  .examples span { color: var(--muted); }
+
+  .wait:not(:empty) { margin-top: 2.5rem; }
+  .bar { height: 2px; margin-top: .75rem; background: var(--line); overflow: hidden; }
+  .bar::after { content: ""; display: block; width: 30%; height: 100%; background: var(--ink); animation: slide 1.4s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
   @media (prefers-reduced-motion: reduce) { .bar::after { animation: none; width: 100%; } }
+
+  #result { margin-top: 2.5rem; scroll-margin-top: 1.25rem; }
+  .stale { margin-bottom: .75rem; font-weight: 600; }
+  .outcome { padding: 1rem 1.15rem 1.1rem; border-radius: 4px; }
+  .outcome p, .outcome ul { margin-top: .3rem; }
+  .outcome ul { padding-left: 1.15rem; list-style: disc; }
+  .product { margin-top: 1rem; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-top: 2rem; }
+  .draft { margin-top: .4rem; border-color: var(--line); white-space: pre-line; overflow-wrap: anywhere; }
+  .notice { margin-top: .6rem; }
+  .rules { margin-top: 2.25rem; }
+  .rules-list li { margin-top: .9rem; }
+  .rules-list a { margin-right: .6rem; }
+  .law { display: inline-block; }
+  .rules-list q { display: block; margin-top: .35rem; quotes: "“" "”"; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
   <header>
     <h1>Copiloto de reclamaciones bancarias</h1>
-    <p>Clasifica una reclamación, busca la normativa federal de EE. UU. que se aplica y propone una
-      respuesta con citas. Una persona decide siempre qué se envía.</p>
+    <p>Pega la reclamación de un cliente y recibe un borrador de respuesta, con la normativa federal
+      de EE. UU. en la que se apoya.</p>
   </header>
   <main>
-    <section aria-labelledby="ask">
-      <h2 id="ask">Reclamación</h2>
-      <form id="form">
-        <label for="text">Texto, en inglés</label>
-        <textarea id="text" name="text" lang="en" maxlength="3000" required aria-describedby="hint"></textarea>
-        <p class="hint" id="hint">
-          <span>No escribas nombres ni números de cuenta: el texto se envía a Azure OpenAI.</span>
-          <span id="count">0 / 3000</span>
-        </p>
+    <form id="form">
+      <label for="text">Reclamación, en inglés</label>
+      <p class="small" id="hint">Quita nombres y números de cuenta: el texto se envía a Azure OpenAI.</p>
+      <textarea id="text" name="text" lang="en" maxlength="3000" required aria-describedby="hint"></textarea>
+      <p class="small limit" id="limit" role="status"></p>
+      <div class="actions">
         <button class="send" id="send">Preparar respuesta</button>
-      </form>
-      <div class="examples">
-        <p>O empieza con un ejemplo inventado:</p>
-        <ul id="examples"></ul>
+        <div class="examples" id="examples"><span>Ejemplos:</span></div>
       </div>
-    </section>
-    <section class="panel" id="panel" aria-live="polite">
-      <h2>Propuesta</h2>
-      <p class="empty">Aquí aparecerán el borrador, las normas que cita y si hace falta que una persona
-        lo mire con más atención.</p>
-    </section>
+    </form>
+    <div class="wait" id="wait" role="status"></div>
+    <section id="result" aria-labelledby="outcome" hidden></section>
   </main>
 </div>
 <script>
@@ -113,9 +112,18 @@ const EXAMPLES = [
    "My bank closed my checking account without any warning. When I called, they said it was a business decision and that they did not have to give me a reason. I have been a customer for nine years and never had an overdraft. I want them to reopen it."],
 ];
 const STATUS = {
-  lista: ["Borrador listo para aprobar", "Las citas son literales y un segundo control cree que resuelven la queja."],
-  revisar: ["Borrador que hay que revisar", "Hay una propuesta, pero algún control ha encontrado dudas:"],
-  escalar: ["Tiene que verla una persona", "No se propone ninguna respuesta:"],
+  lista: ["Borrador listo para aprobar",
+    "Las citas coinciden palabra por palabra con la normativa y un segundo control cree que resuelven la queja."],
+  revisar: ["Borrador con dudas", "Léelo con más atención antes de usarlo:"],
+  escalar: ["Sin borrador: tiene que verla una persona", ""],
+};
+// Qué regula cada norma, para que la referencia diga algo a quien no la conoce.
+const LAWS = {
+  "12 CFR 1005": "Transferencias electrónicas (Reg E)",
+  "12 CFR 1024": "Hipotecas (Reg X)",
+  "12 CFR 1026": "Crédito al consumo (Reg Z)",
+  "15 USC 1681": "Informes de crédito (FCRA)",
+  "15 USC 1692": "Cobro de deudas (FDCPA)",
 };
 const PRODUCTS = {
   "Checking or savings account": "Cuenta corriente o de ahorro",
@@ -131,7 +139,7 @@ const PRODUCTS = {
   "Vehicle loan or lease": "Préstamo o alquiler de vehículo",
 };
 const $ = (id) => document.getElementById(id);
-const form = $("form"), text = $("text"), send = $("send"), panel = $("panel");
+const form = $("form"), text = $("text"), send = $("send"), wait = $("wait"), result = $("result");
 
 // Todo el contenido entra como texto, nunca como HTML: viene de un modelo.
 function el(tag, props = {}, ...children) {
@@ -150,44 +158,75 @@ function byArticle(citations) {
   return [...groups];
 }
 
-// Avisa si la propuesta visible responde a un texto que ya no es el del formulario.
+// Avisa si el resultado visible responde a un texto que ya no es el del formulario.
 let answered = null;
-const stale = el("p", {className: "stale", textContent: "Has cambiado la reclamación: esta propuesta es del texto anterior."});
+const stale = el("p", {className: "stale", textContent: "Has cambiado la reclamación. Este resultado es del texto anterior."});
 function checkStale() { stale.hidden = answered === null || answered === text.value; }
 
-function count() { $("count").textContent = `${text.value.length} / ${text.maxLength}`; }
+// El navegador corta sin avisar lo que se pega por encima del límite.
+function checkLimit() {
+  $("limit").textContent = text.value.length < text.maxLength ? ""
+    : `Has llegado al límite de ${text.maxLength} caracteres. Si has pegado un texto más largo, se ha cortado.`;
+}
 
-function show(...nodes) { panel.replaceChildren(el("h2", {textContent: "Propuesta"}), ...nodes); }
+function outcome(tone, title, ...details) {
+  const box = el("div", {className: "outcome"},
+    el("h2", {id: "outcome", tabIndex: -1, textContent: title}), ...details);
+  box.style.color = `var(--${tone})`;
+  box.style.background = `var(--${tone}-ground)`;
+  return box;
+}
+
+function show(...nodes) {
+  result.replaceChildren(...nodes);
+  result.hidden = false;
+  $("outcome").focus({preventScroll: true});  // así el lector de pantalla lee el resultado
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (result.getBoundingClientRect().top > innerHeight * .4) {
+    result.scrollIntoView({behavior: calm ? "auto" : "smooth"});
+  }
+}
+
+function copyButton(reply) {
+  const copy = el("button", {type: "button", className: "link", textContent: "Copiar"});
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(reply);
+      copy.textContent = "Copiado";
+    } catch {
+      copy.textContent = "No se ha podido copiar";
+    }
+    setTimeout(() => { copy.textContent = "Copiar"; }, 2500);
+  };
+  return copy;
+}
+
+function rule([name, {url, quotes}]) {
+  const law = LAWS[name.slice(0, 11)];
+  return el("li", {},
+    el("a", {href: url, target: "_blank", rel: "noopener", textContent: name}),
+    ...(law ? [el("span", {className: "small law", textContent: law})] : []),
+    ...quotes.map((x) => el("q", {lang: "en", textContent: x})));
+}
 
 function showResult(r, sent) {
   const [title, meaning] = STATUS[r.status];
-  const status = el("p", {className: "status"}, el("strong", {textContent: title}));
-  status.style.setProperty("--tone", `var(--${r.status})`);
-  const nodes = [status, el("p", {className: "meaning", textContent: meaning})];
-  if (r.reasons.length) {
-    nodes.push(el("ul", {className: "reasons"}, ...r.reasons.map((x) => el("li", {textContent: x}))));
-  }
-  nodes.push(el("p", {className: "product"}, "Producto: ",
-    el("strong", {textContent: PRODUCTS[r.product] ?? r.product}),
-    ` (confianza del ${Math.round(r.confidence * 100)} %)`));
+  const details = meaning ? [el("p", {textContent: meaning})] : [];
+  if (r.reasons.length === 1) details.push(el("p", {textContent: r.reasons[0]}));
+  if (r.reasons.length > 1) details.push(el("ul", {}, ...r.reasons.map((x) => el("li", {textContent: x}))));
+  const nodes = [
+    outcome(r.status, title, ...details),
+    el("p", {className: "small product", textContent:
+      `Producto: ${PRODUCTS[r.product] ?? r.product} (confianza del ${Math.round(r.confidence * 100)} %)`}),
+  ];
   if (r.reply) {
-    const copy = el("button", {type: "button", className: "copy", textContent: "Copiar borrador"});
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(r.reply);
-        copy.textContent = "Borrador copiado";
-      } catch {
-        copy.textContent = "No se ha podido copiar";
-      }
-    };
-    nodes.push(el("h3", {textContent: "Borrador para el cliente"}),
-      el("div", {className: "draft", lang: "en", textContent: r.reply}), copy,
-      el("h3", {textContent: "Normas citadas"}),
-      el("ul", {className: "cites"}, ...byArticle(r.citations).map(([name, c]) => el("li", {},
-        el("a", {href: c.url, target: "_blank", rel: "noopener", textContent: name}),
-        ...c.quotes.map((x) => el("q", {lang: "en", textContent: x}))))),
-      el("p", {className: "notice", textContent: "Borrador escrito por una IA. No es asesoramiento legal: "
-        + "se comprueba que las citas son literales, pero no que la explicación sea correcta."}));
+    nodes.push(
+      el("div", {className: "head"}, el("h3", {textContent: "Respuesta para el cliente"}), copyButton(r.reply)),
+      el("div", {className: "draft", lang: "en", textContent: r.reply}),
+      el("p", {className: "small notice", textContent: "La ha escrito una IA y tiene que aprobarla una persona. No es asesoramiento legal: "
+        + "se comprueba que las citas son literales, pero no que la explicación sea correcta."}),
+      el("h3", {className: "rules", textContent: "Normas citadas"}),
+      el("ul", {className: "rules-list"}, ...byArticle(r.citations).map(rule)));
   }
   answered = sent;
   checkStale();
@@ -195,9 +234,7 @@ function showResult(r, sent) {
 }
 
 function showError(message) {
-  const title = el("p", {className: "status"}, el("strong", {textContent: "No se ha podido preparar"}));
-  title.style.setProperty("--tone", "var(--escalar)");
-  show(title, el("p", {className: "meaning", textContent: message}));
+  show(outcome("error", "No se ha podido preparar la respuesta", el("p", {textContent: message})));
 }
 
 form.onsubmit = async (event) => {
@@ -206,30 +243,32 @@ form.onsubmit = async (event) => {
   const sent = text.value;
   answered = null;
   send.disabled = true;
-  show(el("p", {className: "empty", textContent: "Buscando la normativa y escribiendo el borrador. Suele tardar entre 3 y 8 segundos."}),
+  result.hidden = true;
+  wait.replaceChildren(
+    el("p", {textContent: "Buscando la normativa y escribiendo el borrador. Suele tardar entre 3 y 8 segundos."}),
     el("div", {className: "bar"}));
+  let finish;
   try {
     const response = await fetch("/api/complaints", {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({text: sent}),
     });
     const body = await response.json();
-    if (response.ok) showResult(body, sent);
-    else showError(typeof body.detail === "string" ? body.detail : "La reclamación no es válida. Revisa el texto.");
+    finish = response.ok ? () => showResult(body, sent)
+      : () => showError(typeof body.detail === "string" ? body.detail : "La reclamación no es válida. Revisa el texto.");
   } catch {
-    showError("No hay conexión con el servidor. Comprueba que sigue en marcha y vuelve a intentarlo.");
+    finish = () => showError("No hay conexión con el servidor. Comprueba que sigue en marcha y vuelve a intentarlo.");
   }
+  wait.replaceChildren();
   send.disabled = false;
-  // En pantallas estrechas la propuesta queda debajo del formulario.
-  if (panel.getBoundingClientRect().top > innerHeight * .6) panel.scrollIntoView();
+  finish();
 };
-text.oninput = () => { count(); checkStale(); };
+text.oninput = () => { checkLimit(); checkStale(); };
 $("examples").append(...EXAMPLES.map(([name, value]) => {
-  const button = el("button", {type: "button", textContent: name});
-  button.onclick = () => { text.value = value; text.oninput(); text.focus(); };
-  return el("li", {}, button);
+  const button = el("button", {type: "button", className: "link", textContent: name});
+  button.onclick = () => { text.value = value; text.oninput(); };
+  return button;
 }));
-count();
 </script>
 </body>
 </html>
