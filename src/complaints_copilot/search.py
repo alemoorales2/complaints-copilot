@@ -112,19 +112,25 @@ class Index:
         k: int = 10,
         method: str = "hybrid",
         laws: dict[str, float] | None = None,
+        per_section: int = 1,
     ) -> pl.DataFrame:
-        """Los `k` artículos más relevantes, cada uno representado por su mejor fragmento.
+        """Los `k` artículos más relevantes, con sus `per_section` mejores fragmentos.
 
+        El orden de los artículos lo marca su mejor fragmento.
         Con `laws`, un fragmento de una norma segura (probabilidad 1) puntúa el doble.
         """
         scores = self.scores(query, vector, method)
         if laws:
             scores = scores * (1 + self.fragments["law"].replace_strict(laws).to_numpy())
+        ranked = self.fragments.with_columns(pl.Series("score", scores)).sort(
+            "score", descending=True, maintain_order=True
+        )
+        best = ranked.select(pl.col("section").unique(maintain_order=True).head(k)).with_row_index()
         return (
-            self.fragments.with_columns(pl.Series("score", scores))
-            .sort("score", descending=True, maintain_order=True)
-            .unique("section", keep="first", maintain_order=True)
-            .head(k)
+            ranked.join(best, on="section", maintain_order="left")
+            .filter(pl.int_range(pl.len()).over("section") < per_section)
+            .sort("index", maintain_order=True)
+            .drop("index")
         )
 
     @classmethod

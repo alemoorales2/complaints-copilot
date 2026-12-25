@@ -2,6 +2,32 @@
 
 Actualizado el 25 de diciembre de 2026.
 
+## Por dónde seguir
+**Siguiente paso: medir el flujo completo** (`copilot.py`). Solo se ha probado entero con cuatro
+quejas inventadas. No existe todavía un script para medirlo.
+
+- **Con qué:** los 60 casos con `split` "reserva" de `eval/search_cases.jsonl` (38 con norma y 22
+  sin ella). El LLM no los ha visto; el buscador y el aviso ya se midieron con ellos, así que esta
+  cifra no es del todo limpia. Lo más fiable sería etiquetar 60 reclamaciones nuevas de mayo al azar
+  antes de mirar ningún resultado, con el criterio de `evaluate_search.py`.
+- **Qué medir:** cuántas salen "lista", "revisar" y "escalar"; en las que no tienen norma, cuántas
+  acaban en "lista" (el fallo grave); en las que la tienen, cuántas citan un artículo de `core` y
+  cuántas se escalan de más; citas descartadas, coste y segundos.
+- **Cómo:** fijar método y criterio de éxito antes de lanzar, y no ajustar nada con lo que salga.
+  `compare_llms.py` ya guarda las respuestas, estima el coste y aplica un tope: se puede reutilizar.
+- **Coste:** unos 0,40 € del crédito de estudiante para 60 casos. Avisar del coste antes de lanzar.
+
+**Estado del código:** todo está en la rama `buscador-normativa`, sin subir a GitHub ni fusionar con
+`main`. Pasan los 67 tests.
+
+```bash
+uv run pytest -q
+uv run --env-file .env python -m complaints_copilot.copilot "texto de la reclamación, en inglés"
+```
+
+Hace falta trabajar en esta misma carpeta: `data/`, `models/` y `.env` no están en Git, así que un
+worktree o un clon nuevo no los tiene.
+
 ## Hecho
 - Repo privado en GitHub, con tests y código en Python (`uv`, Polars, scikit-learn).
 - Datos: enero-julio de 2026 del archivo oficial del CFPB, 106.108 reclamaciones sin plantillas.
@@ -42,7 +68,6 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
 
 - Descartado: añadir 2.000-15.000 informes de crédito de 2025 al entrenamiento. Cuantos más, peor
   log-loss en mayo (0,535 sin ninguno; 0,537 en el mejor caso con añadidos).
-
 - Buscador de normativa (`search.py`): BM25 y embeddings, con más peso para las normas propias del
   producto. Cinco normas: Reg E, Reg X, Reg Z, FCRA y FDCPA.
 - Aviso de que ninguna norma aplica (`coverage.py`), aprendido del motivo que eligió el consumidor.
@@ -55,23 +80,42 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
 | Casos sin norma detectados | 77 % (17 de 22) |
 | Avisos de más, en casos con norma | 18 % (7 de 38) |
 
+- Comparación de tres LLM en Azure con 30 casos de desarrollo (`answer.py`, `compare_llms.py`), por
+  0,94 €. `gpt-5-mini` descartado: solo escala 4 de los 10 casos sin norma. `gpt-5.4-mini` y
+  `gpt-5.4` escalan 9 de 10; citan algún artículo necesario en 15 y 18 de 20.
+- Flujo completo (`copilot.py`, `Copilot.load().respond(texto)`): clasifica, busca, redacta y
+  comprueba las citas. Devuelve "lista", "revisar" o "escalar".
+
 ## Decisiones
+- **LLM: `gpt-5.4-mini`** (6 € por 1.000 respuestas), que responde en inglés, como las reclamaciones.
+- **El aviso de que no hay norma no bloquea:** marca el borrador para revisar. Con las 30 respuestas
+  guardadas, bloquear detectaba 10 de 10 casos sin norma en vez de 9, pero escalaba 5 de 20 con
+  norma en vez de 3.
 - **Normativa: Reg E, Reg Z, FCRA, FDCPA y Reg X** (hipotecas, el 7 % de las reclamaciones).
 - **El producto predicho solo da más peso a unas normas, nunca filtra:** el clasificador falla con
   confianza alta en las categorías pequeñas.
 - **Python, sin Rust.** El tiempo se irá en el modelo y en las llamadas al LLM.
-- **Azure solo para desplegar.** Hay cuenta Azure for Students; falta iniciar sesión.
+- **Los LLM también se llaman en Azure,** con el crédito de Azure for Students: 90 € a 25 de
+  diciembre de 2026, que caducan el 21 de marzo de 2027. Recurso `complaints-copilot-oai` (grupo
+  `complaints-copilot`, Polonia), con `gpt-5-mini`, `gpt-5.4-mini` y `gpt-5.4` desplegados con pago
+  por uso.
 - **Reparto por fecha:** entreno enero-abril, validación mayo, prueba junio-julio.
 - **El modelo se elige por log-loss en validación,** porque la confianza decide qué se escala.
 - **Se adopta la media calibrada.** Mejora a TF-IDF también con los dos calibrados. A cambio, la
   demo tendrá que cargar el modelo de embeddings (298 MB) y PyTorch.
 
 ## Pendiente
-1. Redactar respuestas con citas. Falta elegir proveedor de LLM y presupuesto máximo. Propuesta, sin
-   decidir: responder en inglés, como las reclamaciones.
-2. API y demo en Azure.
+1. Medir el flujo completo (ver «Por dónde seguir»).
+2. API y demo en Azure, que debe presentar la respuesta como borrador y no como asesoramiento legal.
 
 ## Ojo con esto
+- «Lista» solo garantiza que las citas son literales; nadie comprueba si la explicación legal es
+  correcta. Al descartar una cita, la frase que se apoyaba en ella sigue en el texto.
+- La cuenta de estudiante no deja usar Claude en Azure ni crear un segundo recurso de Azure OpenAI
+  en Suecia, donde ya está el de otro proyecto (`fintrack-model`): no tocarlo.
+- La clave de Azure va en `.env`, que no se sube a Git.
+- `gpt-5.4` tiene un límite de 100.000 tokens por minuto y Azure cuenta también la salida máxima:
+  caben unas 10 llamadas por minuto.
 - El buscador falla sobre todo con relatos coloquiales, que no se parecen al lenguaje legal: fraudes
   y cargos no autorizados en los que no aparece 12 CFR 1005.11. Dos vías sin probar: que un LLM
   reescriba la consulta en términos legales o reordenar los resultados con otro modelo.
@@ -87,7 +131,7 @@ Los embeddings solos empatan con TF-IDF; la media de los dos sí mejora con clar
   confianza de 0,8 o más.
 - Si cambia el texto de la normativa, sus embeddings se recalculan solos en una carpeta nueva; la
   anterior se puede borrar.
-- Gestión de deudas (F1 0,41) y tarjetas prepago (0,43) van mal: tienen pocos ejemplos.
+- Gestión de deudas (F1 0,41) y tarjetas prepago (0,43) van mal en TF-IDF: tienen pocos ejemplos.
 - La media se probó después de ver el empate. Ni ella ni su calibración están evaluadas en
   junio-julio, a propósito.
 - La urgencia no viene etiquetada en los datos: hay que definirla.

@@ -42,6 +42,13 @@ def test_search_returns_each_section_once_with_its_best_fragment(index):
     assert found["id"].to_list() == ["a"]
 
 
+
+def test_search_can_return_several_fragments_grouped_by_section(index):
+    vector = np.array([0.6, 0.5])  # a: 0,60; b: 0,78; c: 0,50
+    found = index.search("x", vector, k=2, method="embeddings", per_section=2)
+    assert found["id"].to_list() == ["b", "a", "c"]
+    assert index.search("x", vector, k=1, method="embeddings")["id"].to_list() == ["b"]
+
 def test_law_weights_reorder_but_never_discard(index):
     vector = np.array([0.0, 1.0])
     laws = dict.fromkeys(LAW_NAMES, 0.0) | {"FDCPA": 1.0}

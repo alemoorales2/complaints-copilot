@@ -1,0 +1,106 @@
+{
+  "effort": "low",
+  "cases": [
+    "21860406",
+    "21856670",
+    "22397356",
+    "22521272",
+    "21833499",
+    "22218117",
+    "22520030",
+    "22173028",
+    "22635260",
+    "22634148",
+    "22314123",
+    "22291471",
+    "22298608",
+    "22430731",
+    "21878370",
+    "22634973",
+    "22173085",
+    "21899450",
+    "22082053",
+    "22333751",
+    "21790094",
+    "22163473",
+    "22585784",
+    "21878199",
+    "22151020",
+    "22596878",
+    "21773102",
+    "21899368",
+    "22447980",
+    "22706809"
+  ],
+  "models": {
+    "gpt-5-mini": {
+      "n": 30,
+      "invalid": 0,
+      "quotes": 114,
+      "literal_quotes": 0.7017543859649122,
+      "shortened_quotes": 0.16666666666666666,
+      "replies_with_altered_quote": 9,
+      "cites_needed_section": [
+        18,
+        20
+      ],
+      "escalates_with_law": [
+        1,
+        20
+      ],
+      "escalates_without_law": [
+        4,
+        10
+      ],
+      "euros": 0.09002733889999999,
+      "euros_per_1000": 3.0009112966666662,
+      "median_seconds": 6.956051812499936
+    },
+    "gpt-5.4-mini": {
+      "n": 30,
+      "invalid": 0,
+      "quotes": 95,
+      "literal_quotes": 0.9578947368421052,
+      "shortened_quotes": 0.0,
+      "replies_with_altered_quote": 3,
+      "cites_needed_section": [
+        15,
+        20
+      ],
+      "escalates_with_law": [
+        3,
+        20
+      ],
+      "escalates_without_law": [
+        9,
+        10
+      ],
+      "euros": 0.1789845165,
+      "euros_per_1000": 5.966150549999999,
+      "median_seconds": 2.7733381880007073
+    },
+    "gpt-5.4": {
+      "n": 30,
+      "invalid": 0,
+      "quotes": 168,
+      "literal_quotes": 0.9464285714285714,
+      "shortened_quotes": 0.017857142857142856,
+      "replies_with_altered_quote": 6,
+      "cites_needed_section": [
+        18,
+        20
+      ],
+      "escalates_with_law": [
+        1,
+        20
+      ],
+      "escalates_without_law": [
+        9,
+        10
+      ],
+      "euros": 0.6659392558,
+      "euros_per_1000": 22.197975193333335,
+      "median_seconds": 8.24370558299961
+    }
+  }
+}

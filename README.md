@@ -3,8 +3,21 @@
 Sistema que recibe una reclamación bancaria, la clasifica, busca la normativa aplicable y redacta
 una respuesta con citas. Cuando no está seguro, la escala a una persona.
 
-**Estado:** fase 3 de 4. Hay un clasificador calibrado, un buscador de normativa y un aviso para
-cuando ninguna norma aplica; aún no se redactan respuestas.
+**Estado:** fase 3 de 4. El flujo completo funciona en local: clasifica, busca la normativa, redacta
+con citas comprobadas y escala cuando toca. Faltan medirlo entero, la API y la demo.
+
+```bash
+uv run --env-file .env python -m complaints_copilot.copilot "A debt collector keeps calling after I told them in writing to stop"
+```
+
+| Estado | Cuándo |
+|---|---|
+| Lista | Hay borrador y todas las citas son literales |
+| Revisar | Hay borrador, pero se descartó alguna cita o quizá ninguna norma aplica |
+| Escalar | Sin borrador: ninguna norma lo resuelve o ninguna cita es literal |
+
+Las citas que no coinciden palabra por palabra con la normativa nunca se muestran. «Lista» no
+significa que la explicación sea jurídicamente correcta: eso no se comprueba.
 
 ## Resultados de la referencia
 
@@ -175,6 +188,41 @@ Los casos están en [eval/search_cases.jsonl](eval/search_cases.jsonl) y las cif
 uv run python -m complaints_copilot.search "A debt collector keeps texting me after I asked them in writing to stop"
 ```
 
+## Qué LLM redacta mejor
+
+Tres modelos de OpenAI en Azure responden a las mismas 30 reclamaciones de desarrollo (20 con norma
+aplicable y 10 sin ella), con los 10 artículos que encuentra el buscador. Solo pueden citar esos, y
+un control sin LLM comprueba que cada cita sea literal.
+
+| | gpt-5-mini | **gpt-5.4-mini** | gpt-5.4 |
+|---|---|---|---|
+| Cita algún artículo necesario | 18 de 20 | **15 de 20** | 18 de 20 |
+| Escala cuando ninguna norma aplica | 4 de 10 | **9 de 10** | 9 de 10 |
+| Escala de más, habiendo norma | 1 de 20 | **3 de 20** | 1 de 20 |
+| Citas literales | 70 % | **96 %** | 95 % |
+| Coste de 1.000 respuestas | 3 € | **6 €** | 22 € |
+| Segundos por respuesta (mediana) | 7 | **3** | 8 |
+
+- `gpt-5-mini` queda descartado: casi siempre busca una norma que citar aunque no la haya, y recorta
+  las citas.
+- Entre los otros dos se recomienda `gpt-5.4-mini`, según el criterio fijado antes de la prueba: el
+  más barato que no invente citas y acierte casi tanto como el mejor. Con 20 casos, 15 frente a 18 no
+  es una diferencia concluyente. `gpt-5.4` matiza mejor cuando pueden aplicarse dos normas.
+- Casi todas las citas no literales omiten o reordenan palabras del artículo. Aun así, no deben
+  llegar al usuario: el control permite descartarlas.
+- No se mide si la explicación es jurídicamente correcta.
+
+Las cifras están en [reports/llms.json](reports/llms.json). Para repetirlo hace falta un recurso de
+Azure OpenAI con los tres modelos y un `.env` con `AZURE_OPENAI_ENDPOINT` y `AZURE_OPENAI_API_KEY`.
+Costó 0,94 €:
+
+```bash
+uv run python -m complaints_copilot.compare_llms
+uv run --env-file .env python -m complaints_copilot.compare_llms --run
+```
+
+La primera orden solo estima el coste; la segunda llama a los modelos.
+
 ## Datos
 
 La normativa viene de [eCFR](https://www.ecfr.gov/), a 22 de diciembre de 2026, y del
@@ -230,5 +278,6 @@ calcula los suyos y tarda más. Si se cortan, al repetirlos continúan por donde
 
 1. ~~Datos y clasificador de referencia~~
 2. ~~Clasificador con embeddings, combinado con la referencia y calibrado~~
-3. Búsqueda de normativa y aviso de que no hay (hechos) y respuestas con citas, evaluadas por separado
+3. Búsqueda de normativa, aviso de que no hay y respuestas con citas (hechos); falta evaluar el
+   conjunto
 4. API y demo desplegadas en Azure
