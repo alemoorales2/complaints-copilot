@@ -1,0 +1,4795 @@
+{
+  "model": "gpt-5.4-mini",
+  "labels": "Claude, sin revisar por una persona",
+  "batches": {
+    "1": {
+      "n": 60,
+      "statuses": {
+        "lista": 12,
+        "revisar": 17,
+        "escalar": 31
+      },
+      "with_law": {
+        "n": 37,
+        "lista": {
+          "count": 12,
+          "value": 0.32432432432432434,
+          "ci95": [
+            0.18013864805205668,
+            0.49785328351339686
+          ]
+        },
+        "revisar": {
+          "count": 15,
+          "value": 0.40540540540540543,
+          "ci95": [
+            0.2475423764766738,
+            0.5790027506268803
+          ]
+        },
+        "escalar": {
+          "count": 10,
+          "value": 0.2702702702702703,
+          "ci95": [
+            0.13790258441350195,
+            0.4411936335757356
+          ]
+        },
+        "cites_needed": {
+          "count": 26,
+          "value": 0.7027027027027027,
+          "ci95": [
+            0.5302004650059331,
+            0.8412745636203713
+          ]
+        },
+        "cites_accepted": {
+          "count": 27,
+          "value": 0.7297297297297297,
+          "ci95": [
+            0.5588063664242644,
+            0.862097415586498
+          ]
+        }
+      },
+      "without_law": {
+        "n": 23,
+        "lista": {
+          "count": 0,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.14818512891522437
+          ]
+        },
+        "revisar": {
+          "count": 2,
+          "value": 0.08695652173913043,
+          "ci95": [
+            0.010709966037875893,
+            0.2803793359094109
+          ]
+        },
+        "escalar": {
+          "count": 21,
+          "value": 0.9130434782608695,
+          "ci95": [
+            0.7196206640905891,
+            0.9892900339621241
+          ]
+        },
+        "cites_needed": {
+          "count": 0,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.14818512891522437
+          ]
+        },
+        "cites_accepted": {
+          "count": 1,
+          "value": 0.043478260869565216,
+          "ci95": [
+            0.0011001686304415005,
+            0.2194866074534804
+          ]
+        }
+      },
+      "ready": {
+        "n": 12,
+        "cites_needed": 12.0,
+        "without_law": 0
+      },
+      "reasons": {
+        "Ninguno de los artículos encontrados resuelve la reclamación": 31,
+        "Quizá ninguna de las cinco normas aplica": 9,
+        "Citas descartadas por no ser literales": 6,
+        "Quizá las normas citadas no resuelven la reclamación": 2
+      },
+      "goals": [
+        {
+          "group": "without_law",
+          "metric": "lista",
+          "stat": "high",
+          "goal": "<= 0.1",
+          "value": 0.14818512891522437,
+          "met": false
+        },
+        {
+          "group": "with_law",
+          "metric": "cites_needed",
+          "stat": "value",
+          "goal": ">= 0.6",
+          "value": 0.7027027027027027,
+          "met": true
+        },
+        {
+          "group": "with_law",
+          "metric": "escalar",
+          "stat": "value",
+          "goal": "<= 0.25",
+          "value": 0.2702702702702703,
+          "met": false
+        },
+        {
+          "group": "with_law",
+          "metric": "lista",
+          "stat": "value",
+          "goal": ">= 0.4",
+          "value": 0.32432432432432434,
+          "met": false
+        }
+      ],
+      "without_review": {
+        "n": 60,
+        "statuses": {
+          "lista": 14,
+          "revisar": 15,
+          "escalar": 31
+        },
+        "with_law": {
+          "n": 37,
+          "lista": {
+            "count": 14,
+            "value": 0.3783783783783784,
+            "ci95": [
+              0.22457614358043188,
+              0.5524319775491875
+            ]
+          },
+          "revisar": {
+            "count": 13,
+            "value": 0.35135135135135137,
+            "ci95": [
+              0.2020998152840027,
+              0.5253887443739743
+            ]
+          },
+          "escalar": {
+            "count": 10,
+            "value": 0.2702702702702703,
+            "ci95": [
+              0.13790258441350195,
+              0.4411936335757356
+            ]
+          },
+          "cites_needed": {
+            "count": 26,
+            "value": 0.7027027027027027,
+            "ci95": [
+              0.5302004650059331,
+              0.8412745636203713
+            ]
+          },
+          "cites_accepted": {
+            "count": 27,
+            "value": 0.7297297297297297,
+            "ci95": [
+              0.5588063664242644,
+              0.862097415586498
+            ]
+          }
+        },
+        "without_law": {
+          "n": 23,
+          "lista": {
+            "count": 0,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.14818512891522437
+            ]
+          },
+          "revisar": {
+            "count": 2,
+            "value": 0.08695652173913043,
+            "ci95": [
+              0.010709966037875893,
+              0.2803793359094109
+            ]
+          },
+          "escalar": {
+            "count": 21,
+            "value": 0.9130434782608695,
+            "ci95": [
+              0.7196206640905891,
+              0.9892900339621241
+            ]
+          },
+          "cites_needed": {
+            "count": 0,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.14818512891522437
+            ]
+          },
+          "cites_accepted": {
+            "count": 1,
+            "value": 0.043478260869565216,
+            "ci95": [
+              0.0011001686304415005,
+              0.2194866074534804
+            ]
+          }
+        },
+        "ready": {
+          "n": 14,
+          "cites_needed": 14.0,
+          "without_law": 0
+        },
+        "reasons": {
+          "Ninguno de los artículos encontrados resuelve la reclamación": 31,
+          "Quizá ninguna de las cinco normas aplica": 9,
+          "Citas descartadas por no ser literales": 6
+        },
+        "goals": [
+          {
+            "group": "without_law",
+            "metric": "lista",
+            "stat": "high",
+            "goal": "<= 0.1",
+            "value": 0.14818512891522437,
+            "met": false
+          },
+          {
+            "group": "with_law",
+            "metric": "cites_needed",
+            "stat": "value",
+            "goal": ">= 0.6",
+            "value": 0.7027027027027027,
+            "met": true
+          },
+          {
+            "group": "with_law",
+            "metric": "escalar",
+            "stat": "value",
+            "goal": "<= 0.25",
+            "value": 0.2702702702702703,
+            "met": false
+          },
+          {
+            "group": "with_law",
+            "metric": "lista",
+            "stat": "value",
+            "goal": ">= 0.4",
+            "value": 0.3783783783783784,
+            "met": false
+          }
+        ]
+      }
+    },
+    "2": {
+      "n": 80,
+      "statuses": {
+        "lista": 31,
+        "revisar": 19,
+        "escalar": 30
+      },
+      "with_law": {
+        "n": 55,
+        "lista": {
+          "count": 31,
+          "value": 0.5636363636363636,
+          "ci95": [
+            0.42321664895527716,
+            0.6969631247222953
+          ]
+        },
+        "revisar": {
+          "count": 13,
+          "value": 0.23636363636363636,
+          "ci95": [
+            0.1322789949841284,
+            0.37019508262916623
+          ]
+        },
+        "escalar": {
+          "count": 11,
+          "value": 0.2,
+          "ci95": [
+            0.10429591692576809,
+            0.32972850628761435
+          ]
+        },
+        "cites_needed": {
+          "count": 39,
+          "value": 0.7090909090909091,
+          "ci95": [
+            0.5710174174438851,
+            0.8237003426417632
+          ]
+        },
+        "cites_accepted": {
+          "count": 41,
+          "value": 0.7454545454545455,
+          "ci95": [
+            0.6099715573430048,
+            0.8532995544970721
+          ]
+        }
+      },
+      "without_law": {
+        "n": 25,
+        "lista": {
+          "count": 0,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.13718517153071252
+          ]
+        },
+        "revisar": {
+          "count": 6,
+          "value": 0.24,
+          "ci95": [
+            0.09356443933174285,
+            0.4512880178166864
+          ]
+        },
+        "escalar": {
+          "count": 19,
+          "value": 0.76,
+          "ci95": [
+            0.5487119821833135,
+            0.9064355606682571
+          ]
+        },
+        "cites_needed": {
+          "count": 0,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.13718517153071252
+          ]
+        },
+        "cites_accepted": {
+          "count": 5,
+          "value": 0.2,
+          "ci95": [
+            0.06831146401248403,
+            0.40703743227867717
+          ]
+        }
+      },
+      "ready": {
+        "n": 31,
+        "cites_needed": 29.0,
+        "without_law": 0
+      },
+      "reasons": {
+        "Ninguno de los artículos encontrados resuelve la reclamación": 30,
+        "Citas descartadas por no ser literales": 10,
+        "Quizá las normas citadas no resuelven la reclamación": 6,
+        "Quizá ninguna de las cinco normas aplica": 3
+      },
+      "goals": [
+        {
+          "group": "without_law",
+          "metric": "lista",
+          "stat": "high",
+          "goal": "<= 0.1",
+          "value": 0.13718517153071252,
+          "met": false
+        },
+        {
+          "group": "with_law",
+          "metric": "cites_needed",
+          "stat": "value",
+          "goal": ">= 0.6",
+          "value": 0.7090909090909091,
+          "met": true
+        },
+        {
+          "group": "with_law",
+          "metric": "escalar",
+          "stat": "value",
+          "goal": "<= 0.25",
+          "value": 0.2,
+          "met": true
+        },
+        {
+          "group": "with_law",
+          "metric": "lista",
+          "stat": "value",
+          "goal": ">= 0.4",
+          "value": 0.5636363636363636,
+          "met": true
+        }
+      ],
+      "without_review": {
+        "n": 80,
+        "statuses": {
+          "lista": 37,
+          "revisar": 13,
+          "escalar": 30
+        },
+        "with_law": {
+          "n": 55,
+          "lista": {
+            "count": 35,
+            "value": 0.6363636363636364,
+            "ci95": [
+              0.49563145491198646,
+              0.7618616207865172
+            ]
+          },
+          "revisar": {
+            "count": 9,
+            "value": 0.16363636363636364,
+            "ci95": [
+              0.07765881910622008,
+              0.28803000230782755
+            ]
+          },
+          "escalar": {
+            "count": 11,
+            "value": 0.2,
+            "ci95": [
+              0.10429591692576809,
+              0.32972850628761435
+            ]
+          },
+          "cites_needed": {
+            "count": 39,
+            "value": 0.7090909090909091,
+            "ci95": [
+              0.5710174174438851,
+              0.8237003426417632
+            ]
+          },
+          "cites_accepted": {
+            "count": 41,
+            "value": 0.7454545454545455,
+            "ci95": [
+              0.6099715573430048,
+              0.8532995544970721
+            ]
+          }
+        },
+        "without_law": {
+          "n": 25,
+          "lista": {
+            "count": 2,
+            "value": 0.08,
+            "ci95": [
+              0.009839590018797513,
+              0.26030584210521424
+            ]
+          },
+          "revisar": {
+            "count": 4,
+            "value": 0.16,
+            "ci95": [
+              0.0453794523717096,
+              0.3608284544592721
+            ]
+          },
+          "escalar": {
+            "count": 19,
+            "value": 0.76,
+            "ci95": [
+              0.5487119821833135,
+              0.9064355606682571
+            ]
+          },
+          "cites_needed": {
+            "count": 0,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.13718517153071252
+            ]
+          },
+          "cites_accepted": {
+            "count": 5,
+            "value": 0.2,
+            "ci95": [
+              0.06831146401248403,
+              0.40703743227867717
+            ]
+          }
+        },
+        "ready": {
+          "n": 37,
+          "cites_needed": 32.0,
+          "without_law": 2
+        },
+        "reasons": {
+          "Ninguno de los artículos encontrados resuelve la reclamación": 30,
+          "Citas descartadas por no ser literales": 10,
+          "Quizá ninguna de las cinco normas aplica": 3
+        },
+        "goals": [
+          {
+            "group": "without_law",
+            "metric": "lista",
+            "stat": "high",
+            "goal": "<= 0.1",
+            "value": 0.26030584210521424,
+            "met": false
+          },
+          {
+            "group": "with_law",
+            "metric": "cites_needed",
+            "stat": "value",
+            "goal": ">= 0.6",
+            "value": 0.7090909090909091,
+            "met": true
+          },
+          {
+            "group": "with_law",
+            "metric": "escalar",
+            "stat": "value",
+            "goal": "<= 0.25",
+            "value": 0.2,
+            "met": true
+          },
+          {
+            "group": "with_law",
+            "metric": "lista",
+            "stat": "value",
+            "goal": ">= 0.4",
+            "value": 0.6363636363636364,
+            "met": true
+          }
+        ]
+      }
+    },
+    "3": {
+      "n": 160,
+      "statuses": {
+        "lista": 44,
+        "revisar": 40,
+        "escalar": 76
+      },
+      "with_law": {
+        "n": 92,
+        "lista": {
+          "count": 43,
+          "value": 0.4673913043478261,
+          "ci95": [
+            0.36257750769092084,
+            0.574362420428651
+          ]
+        },
+        "revisar": {
+          "count": 36,
+          "value": 0.391304347826087,
+          "ci95": [
+            0.2911781708711969,
+            0.49863131974838587
+          ]
+        },
+        "escalar": {
+          "count": 13,
+          "value": 0.14130434782608695,
+          "ci95": [
+            0.07743917836503247,
+            0.2295073750909121
+          ]
+        },
+        "cites_needed": {
+          "count": 74,
+          "value": 0.8043478260869565,
+          "ci95": [
+            0.7085262787942338,
+            0.8797239824931542
+          ]
+        },
+        "cites_accepted": {
+          "count": 77,
+          "value": 0.8369565217391305,
+          "ci95": [
+            0.7453808736834104,
+            0.9057748377588428
+          ]
+        }
+      },
+      "without_law": {
+        "n": 68,
+        "lista": {
+          "count": 1,
+          "value": 0.014705882352941176,
+          "ci95": [
+            0.0003722514028986105,
+            0.07923398991278799
+          ]
+        },
+        "revisar": {
+          "count": 4,
+          "value": 0.058823529411764705,
+          "ci95": [
+            0.0162581609893473,
+            0.14381782549200142
+          ]
+        },
+        "escalar": {
+          "count": 63,
+          "value": 0.9264705882352942,
+          "ci95": [
+            0.8366878726543963,
+            0.9756947889493305
+          ]
+        },
+        "cites_needed": {
+          "count": 0,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.05280304279363979
+          ]
+        },
+        "cites_accepted": {
+          "count": 4,
+          "value": 0.058823529411764705,
+          "ci95": [
+            0.0162581609893473,
+            0.14381782549200142
+          ]
+        }
+      },
+      "ready": {
+        "n": 44,
+        "cites_needed": 42.0,
+        "without_law": 1
+      },
+      "reasons": {
+        "Ninguno de los artículos encontrados resuelve la reclamación": 76,
+        "Citas descartadas por no ser literales": 23,
+        "Quizá las normas citadas no resuelven la reclamación": 12,
+        "Quizá ninguna de las cinco normas aplica": 10
+      },
+      "goals": [
+        {
+          "group": "without_law",
+          "metric": "lista",
+          "stat": "high",
+          "goal": "<= 0.1",
+          "value": 0.07923398991278799,
+          "met": true
+        },
+        {
+          "group": "with_law",
+          "metric": "cites_needed",
+          "stat": "value",
+          "goal": ">= 0.6",
+          "value": 0.8043478260869565,
+          "met": true
+        },
+        {
+          "group": "with_law",
+          "metric": "escalar",
+          "stat": "value",
+          "goal": "<= 0.25",
+          "value": 0.14130434782608695,
+          "met": true
+        },
+        {
+          "group": "with_law",
+          "metric": "lista",
+          "stat": "value",
+          "goal": ">= 0.4",
+          "value": 0.4673913043478261,
+          "met": true
+        }
+      ],
+      "without_review": {
+        "n": 160,
+        "statuses": {
+          "lista": 56,
+          "revisar": 28,
+          "escalar": 76
+        },
+        "with_law": {
+          "n": 92,
+          "lista": {
+            "count": 54,
+            "value": 0.5869565217391305,
+            "ci95": [
+              0.47948871956892775,
+              0.6886668269745561
+            ]
+          },
+          "revisar": {
+            "count": 25,
+            "value": 0.2717391304347826,
+            "ci95": [
+              0.18419767521935476,
+              0.37449250168640374
+            ]
+          },
+          "escalar": {
+            "count": 13,
+            "value": 0.14130434782608695,
+            "ci95": [
+              0.07743917836503247,
+              0.2295073750909121
+            ]
+          },
+          "cites_needed": {
+            "count": 74,
+            "value": 0.8043478260869565,
+            "ci95": [
+              0.7085262787942338,
+              0.8797239824931542
+            ]
+          },
+          "cites_accepted": {
+            "count": 77,
+            "value": 0.8369565217391305,
+            "ci95": [
+              0.7453808736834104,
+              0.9057748377588428
+            ]
+          }
+        },
+        "without_law": {
+          "n": 68,
+          "lista": {
+            "count": 2,
+            "value": 0.029411764705882353,
+            "ci95": [
+              0.003581961420271392,
+              0.10224101192811894
+            ]
+          },
+          "revisar": {
+            "count": 3,
+            "value": 0.04411764705882353,
+            "ci95": [
+              0.00919219520278738,
+              0.12356262433177875
+            ]
+          },
+          "escalar": {
+            "count": 63,
+            "value": 0.9264705882352942,
+            "ci95": [
+              0.8366878726543963,
+              0.9756947889493305
+            ]
+          },
+          "cites_needed": {
+            "count": 0,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.05280304279363979
+            ]
+          },
+          "cites_accepted": {
+            "count": 4,
+            "value": 0.058823529411764705,
+            "ci95": [
+              0.0162581609893473,
+              0.14381782549200142
+            ]
+          }
+        },
+        "ready": {
+          "n": 56,
+          "cites_needed": 50.0,
+          "without_law": 2
+        },
+        "reasons": {
+          "Ninguno de los artículos encontrados resuelve la reclamación": 76,
+          "Citas descartadas por no ser literales": 23,
+          "Quizá ninguna de las cinco normas aplica": 10
+        },
+        "goals": [
+          {
+            "group": "without_law",
+            "metric": "lista",
+            "stat": "high",
+            "goal": "<= 0.1",
+            "value": 0.10224101192811894,
+            "met": false
+          },
+          {
+            "group": "with_law",
+            "metric": "cites_needed",
+            "stat": "value",
+            "goal": ">= 0.6",
+            "value": 0.8043478260869565,
+            "met": true
+          },
+          {
+            "group": "with_law",
+            "metric": "escalar",
+            "stat": "value",
+            "goal": "<= 0.25",
+            "value": 0.14130434782608695,
+            "met": true
+          },
+          {
+            "group": "with_law",
+            "metric": "lista",
+            "stat": "value",
+            "goal": ">= 0.4",
+            "value": 0.5869565217391305,
+            "met": true
+          }
+        ]
+      }
+    }
+  },
+  "euros": 2.0219930918999998,
+  "euros_per_1000": 6.739976972999999,
+  "median_model_seconds": 2.8350306659995113,
+  "cases": [
+    {
+      "id": "22242387",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.996,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22402812",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.935,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22522600",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.813,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22634439",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.996,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21832468",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.924,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22667671",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.62,
+      "cited": [
+        "15 USC 1681c"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22596299",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.998,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22657244",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.961,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22610086",
+      "batch": 1,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.272,
+      "cited": [
+        "12 CFR 1026.21"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (37%)."
+      ]
+    },
+    {
+      "id": "22306743",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.941,
+      "cited": [
+        "15 USC 1681g",
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22663952",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.544,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22383933",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.932,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.6"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (44%)."
+      ]
+    },
+    {
+      "id": "22711162",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.88,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22696896",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.976,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.3"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (82%)."
+      ]
+    },
+    {
+      "id": "22292779",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.998,
+      "cited": [
+        "12 CFR 1024.31",
+        "12 CFR 1024.35",
+        "12 CFR 1024.36",
+        "12 CFR 1024.37"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22057427",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.999,
+      "cited": [
+        "12 CFR 1026.56",
+        "12 CFR 1026.9"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22451851",
+      "batch": 1,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.824,
+      "cited": [
+        "12 CFR 1005.18"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (66%)."
+      ]
+    },
+    {
+      "id": "22346011",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.994,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21908294",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Mortgage",
+      "confidence": 0.994,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21997125",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.972,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21984059",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.492,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22070770",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.946,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22632702",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.971,
+      "cited": [
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (35%)."
+      ]
+    },
+    {
+      "id": "21870171",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.926,
+      "cited": [
+        "12 CFR 1005.11"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22682913",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.984,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22419915",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.944,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22558866",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.893,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22310573",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.961,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22625120",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.995,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22515263",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.733,
+      "cited": [
+        "15 USC 1681a",
+        "15 USC 1681c",
+        "15 USC 1681e",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (38%)."
+      ]
+    },
+    {
+      "id": "22522989",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.999,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22748737",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.488,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22341448",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.99,
+      "cited": [
+        "15 USC 1692e",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22380306",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.997,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21905340",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.9,
+      "cited": [
+        "12 CFR 1005.12",
+        "12 CFR 1005.33",
+        "12 CFR 1005.6"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22375009",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.812,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2",
+        "12 CFR 1005.3",
+        "15 USC 1681g"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (45%)."
+      ]
+    },
+    {
+      "id": "22187369",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.921,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.18",
+        "12 CFR 1005.6"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22077011",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.633,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22540626",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.491,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.53"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22715131",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.999,
+      "cited": [
+        "12 CFR 1024.17",
+        "12 CFR 1024.35",
+        "12 CFR 1024.36"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22446554",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.994,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22396397",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.954,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22411657",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.988,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22186636",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.985,
+      "cited": [
+        "15 USC 1692e",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (29%)."
+      ]
+    },
+    {
+      "id": "22202304",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.971,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21850658",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.977,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22713121",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.978,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22680723",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.916,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22519923",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.942,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22539618",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.951,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22036615",
+      "batch": 1,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.953,
+      "cited": [
+        "12 CFR 1026.12",
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (30%)."
+      ]
+    },
+    {
+      "id": "22579216",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Mortgage",
+      "confidence": 0.997,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22598153",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.986,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22406049",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.959,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22429008",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.94,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21866466",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.989,
+      "cited": [
+        "12 CFR 1026.13",
+        "12 CFR 1026.52"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22071281",
+      "batch": 1,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.739,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21945581",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.815,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22311665",
+      "batch": 1,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.989,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22640475",
+      "batch": 1,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.973,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22232534",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.958,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22610549",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.971,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22657386",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.977,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.5"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22515929",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.992,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22366343",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.86,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22207643",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.808,
+      "cited": [
+        "15 USC 1681m",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22585774",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.557,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13",
+        "12 CFR 1026.53"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22151905",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.992,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22631218",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.984,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22456253",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.989,
+      "cited": [
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22116154",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.981,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22750347",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.996,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22192875",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.872,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22289650",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.97,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22404624",
+      "batch": 2,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.955,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.52"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22515095",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.662,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22336659",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.861,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22685217",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.712,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22751840",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.81,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.54"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22367990",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.506,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21864593",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.955,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22357488",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.973,
+      "cited": [
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22224815",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.999,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22388995",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.564,
+      "cited": [
+        "15 USC 1681e",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22119136",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Mortgage",
+      "confidence": 0.475,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22359364",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.999,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21903918",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.967,
+      "cited": [
+        "12 CFR 1026.53",
+        "12 CFR 1026.7"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (83%)."
+      ]
+    },
+    {
+      "id": "22472831",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.958,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22340083",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 1.0,
+      "cited": [
+        "12 CFR 1024.35",
+        "12 CFR 1024.38",
+        "12 CFR 1024.41"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21853954",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.342,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22576926",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.955,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22108786",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.852,
+      "cited": [
+        "12 CFR 1024.35",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22519198",
+      "batch": 2,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.96,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.18",
+        "12 CFR 1005.9"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (80%)."
+      ]
+    },
+    {
+      "id": "22454109",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.784,
+      "cited": [
+        "12 CFR 1026.13",
+        "12 CFR 1026.52"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22612991",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.84,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22425909",
+      "batch": 2,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.603,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22578541",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.622,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1692e",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22208433",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.648,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21988522",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.638,
+      "cited": [
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "21776946",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.971,
+      "cited": [
+        "12 CFR 1024.41"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22123595",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.928,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22642440",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.992,
+      "cited": [
+        "12 CFR 1024.35",
+        "12 CFR 1026.36"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22455629",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.967,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.12",
+        "12 CFR 1005.17"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22667798",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.436,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22630828",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.623,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22656342",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.845,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22750284",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.672,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21893843",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.787,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22159502",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.984,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22701200",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.758,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22341482",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.769,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21837020",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.793,
+      "cited": [
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22358301",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.999,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22541844",
+      "batch": 2,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Mortgage",
+      "confidence": 0.778,
+      "cited": [
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22115914",
+      "batch": 2,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.688,
+      "cited": [
+        "12 CFR 1026.11",
+        "12 CFR 1026.21",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (64%)."
+      ]
+    },
+    {
+      "id": "22522117",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.999,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1692e",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21880251",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.939,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22164609",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.868,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22398138",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.392,
+      "cited": [
+        "12 CFR 1026.5",
+        "12 CFR 1026.6"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22449372",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.956,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22262546",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.55,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21992605",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.655,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21845631",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.657,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21979699",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.991,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22644697",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.39,
+      "cited": [
+        "15 USC 1681g",
+        "15 USC 1681m"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22240015",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.997,
+      "cited": [
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22173598",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.965,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22219944",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.972,
+      "cited": [
+        "15 USC 1692d",
+        "15 USC 1692e",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21906356",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.969,
+      "cited": [
+        "12 CFR 1005.10",
+        "12 CFR 1005.11"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22448650",
+      "batch": 2,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.934,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "21907202",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.987,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22446791",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.926,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22610547",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.851,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22116887",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.979,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21787767",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.999,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22596247",
+      "batch": 2,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.68,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22073248",
+      "batch": 2,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.874,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22120108",
+      "batch": 2,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.977,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21970238",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.893,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.18",
+        "12 CFR 1005.2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "21867105",
+      "batch": 2,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.603,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "21972276",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.961,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21783103",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.673,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22227576",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.809,
+      "cited": [
+        "12 CFR 1026.13",
+        "12 CFR 1026.53"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21803585",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.787,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22610913",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.863,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22209359",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.997,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22308834",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.999,
+      "cited": [
+        "12 CFR 1024.38",
+        "12 CFR 1024.40",
+        "12 CFR 1024.41"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22105473",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.992,
+      "cited": [
+        "15 USC 1692e",
+        "15 USC 1692f",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22423162",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.46,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22290770",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.438,
+      "cited": [
+        "15 USC 1681m",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22318429",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.915,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.18",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22650919",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.811,
+      "cited": [
+        "15 USC 1692d",
+        "15 USC 1692f"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22084295",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.964,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22306071",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.737,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21914574",
+      "batch": 3,
+      "has_law": false,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.451,
+      "cited": [
+        "12 CFR 1026.13",
+        "12 CFR 1026.54"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22081796",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.993,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21945967",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.46,
+      "cited": [
+        "12 CFR 1026.11",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22297941",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.943,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22749879",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.815,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22530512",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.989,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22288697",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.991,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22222632",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.973,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22407908",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.86,
+      "cited": [
+        "12 CFR 1005.11"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22634034",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Mortgage",
+      "confidence": 0.84,
+      "cited": [
+        "12 CFR 1024.2",
+        "12 CFR 1026.19"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2.",
+        "Quizá ninguna de las cinco normas aplica (34%)."
+      ]
+    },
+    {
+      "id": "22752177",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.943,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22425429",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.97,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22221374",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.721,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22440150",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.985,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22512249",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.997,
+      "cited": [
+        "15 USC 1692a",
+        "15 USC 1692d",
+        "15 USC 1692e",
+        "15 USC 1692f"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21787199",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.999,
+      "cited": [
+        "12 CFR 1024.17",
+        "12 CFR 1024.34",
+        "12 CFR 1024.35"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22365898",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.975,
+      "cited": [
+        "15 USC 1692a",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22219999",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.467,
+      "cited": [
+        "12 CFR 1026.12"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22216715",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.988,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22638061",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.982,
+      "cited": [
+        "12 CFR 1026.10",
+        "12 CFR 1026.60",
+        "12 CFR 1026.9"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22348846",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.738,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22318873",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.876,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22346827",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.793,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22357240",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.994,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22747681",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.663,
+      "cited": [
+        "12 CFR 1026.11",
+        "12 CFR 1026.21"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (55%)."
+      ]
+    },
+    {
+      "id": "22348275",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.665,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2",
+        "12 CFR 1026.13",
+        "15 USC 1681g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22535435",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.951,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22558429",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.486,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22118167",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.59,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22644363",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit reporting or other personal consumer reports",
+      "confidence": 0.576,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681e",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22621114",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.348,
+      "cited": [
+        "15 USC 1681i"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (62%)."
+      ]
+    },
+    {
+      "id": "21848226",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.985,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22687952",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.998,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22367852",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.973,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22559131",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.993,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22367467",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.999,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22522413",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.952,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.18",
+        "12 CFR 1005.9"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (26%)."
+      ]
+    },
+    {
+      "id": "21940964",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.891,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22356500",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.987,
+      "cited": [
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22339287",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.494,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22558369",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.999,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22685715",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.736,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21783819",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.502,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22199492",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.644,
+      "cited": [
+        "15 USC 1681e",
+        "15 USC 1681i"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22298719",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.918,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22161330",
+      "batch": 3,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.984,
+      "cited": [
+        "12 CFR 1005.12",
+        "12 CFR 1005.17"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "21985971",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.978,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22750007",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.688,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22594019",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.933,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22750548",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.894,
+      "cited": [
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2.",
+        "Quizá ninguna de las cinco normas aplica (40%)."
+      ]
+    },
+    {
+      "id": "22646263",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.997,
+      "cited": [
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22120217",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.909,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22622335",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.6,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22172432",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.821,
+      "cited": [
+        "12 CFR 1005.11"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "21986753",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.801,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22182071",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.606,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (81%)."
+      ]
+    },
+    {
+      "id": "22382423",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.79,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21974194",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.676,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22714195",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.819,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "21920659",
+      "batch": 3,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.779,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1.",
+        "Quizá ninguna de las cinco normas aplica (80%)."
+      ]
+    },
+    {
+      "id": "22076719",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.328,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22394939",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.928,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22632631",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.875,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22171875",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.985,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22306556",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.546,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22326143",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.993,
+      "cited": [
+        "12 CFR 1026.12"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22285655",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.919,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21920648",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.754,
+      "cited": [
+        "12 CFR 1026.34",
+        "12 CFR 1026.55"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22069568",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.666,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22640459",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.954,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22343964",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.633,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21984932",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.999,
+      "cited": [
+        "12 CFR 1024.17",
+        "12 CFR 1024.35"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21870197",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.926,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22751349",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.95,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22326660",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.987,
+      "cited": [
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22182280",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.93,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21910645",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.814,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681i"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "22156079",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.881,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22466220",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.522,
+      "cited": [
+        "12 CFR 1005.18",
+        "12 CFR 1005.6"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22206600",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.737,
+      "cited": [
+        "12 CFR 1026.11"
+      ],
+      "reasons": [
+        "Quizá ninguna de las cinco normas aplica (37%)."
+      ]
+    },
+    {
+      "id": "22313791",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Mortgage",
+      "confidence": 0.991,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22414345",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Credit card",
+      "confidence": 0.958,
+      "cited": [
+        "12 CFR 1026.16",
+        "12 CFR 1026.55",
+        "12 CFR 1026.9"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "21982165",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.804,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22241313",
+      "batch": 3,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Student loan",
+      "confidence": 0.974,
+      "cited": [
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1.",
+        "Quizá ninguna de las cinco normas aplica (81%)."
+      ]
+    },
+    {
+      "id": "22617006",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.893,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21952142",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.645,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21881697",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.983,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "21888349",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.997,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22662131",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.997,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22612803",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.993,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22198003",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Checking or savings account",
+      "confidence": 0.939,
+      "cited": [
+        "12 CFR 1005.11"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 2."
+      ]
+    },
+    {
+      "id": "21979637",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.959,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22522636",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.962,
+      "cited": [
+        "12 CFR 1026.17",
+        "12 CFR 1026.60",
+        "12 CFR 1026.7",
+        "12 CFR 1026.9"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22642294",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.932,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22630876",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.42,
+      "cited": [
+        "15 USC 1681a",
+        "15 USC 1681c-2",
+        "15 USC 1681g",
+        "15 USC 1681i"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22150083",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.998,
+      "cited": [
+        "15 USC 1681c-1",
+        "15 USC 1681m",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21856754",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.993,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21950310",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.794,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1026.12"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21964763",
+      "batch": 3,
+      "has_law": false,
+      "status": "revisar",
+      "product": "Payday loan, title loan, personal loan, or advance loan",
+      "confidence": 0.63,
+      "cited": [
+        "12 CFR 1005.7",
+        "12 CFR 1026.13"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1.",
+        "Quizá ninguna de las cinco normas aplica (62%)."
+      ]
+    },
+    {
+      "id": "22703301",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.893,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2",
+        "12 CFR 1005.3",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21911251",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.695,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22664645",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.994,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681m",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21924524",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.923,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.18",
+        "12 CFR 1005.2",
+        "12 CFR 1005.33",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21852281",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Credit card",
+      "confidence": 0.979,
+      "cited": [
+        "12 CFR 1026.12",
+        "12 CFR 1026.13",
+        "12 CFR 1026.4",
+        "12 CFR 1026.60",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22536661",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.566,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22412641",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Mortgage",
+      "confidence": 0.55,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22404543",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.314,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22310174",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.527,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681i",
+        "15 USC 1681s-2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22614412",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.963,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22122201",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.994,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22288236",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.776,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21837810",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.885,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22376767",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.994,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22168293",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.995,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21838590",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Student loan",
+      "confidence": 0.998,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22449247",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.974,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21901444",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Vehicle loan or lease",
+      "confidence": 0.818,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21833145",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.356,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22689159",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Mortgage",
+      "confidence": 0.963,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22407824",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.784,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22175909",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.911,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.15",
+        "12 CFR 1005.18"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22409287",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.85,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22311238",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.969,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22347222",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.722,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.2",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21878782",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.997,
+      "cited": [
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22237882",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.962,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22696243",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.751,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22114898",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.988,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.12",
+        "12 CFR 1005.2"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21892533",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.991,
+      "cited": [
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "21831577",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.83,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22442207",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.884,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22632612",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.868,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22532403",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.972,
+      "cited": [
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21835956",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.842,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22229752",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.996,
+      "cited": [
+        "15 USC 1681c",
+        "15 USC 1681i",
+        "15 USC 1681s-2",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "22625517",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Credit card",
+      "confidence": 0.952,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22569896",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Mortgage",
+      "confidence": 0.997,
+      "cited": [
+        "12 CFR 1024.35",
+        "12 CFR 1024.36",
+        "12 CFR 1024.40",
+        "12 CFR 1024.41"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "21897986",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.591,
+      "cited": [
+        "12 CFR 1005.11"
+      ],
+      "reasons": [
+        "Quizá las normas citadas no resuelven la reclamación."
+      ]
+    },
+    {
+      "id": "22409757",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Debt collection",
+      "confidence": 0.993,
+      "cited": [
+        "15 USC 1692c",
+        "15 USC 1692g"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21899000",
+      "batch": 3,
+      "has_law": true,
+      "status": "lista",
+      "product": "Checking or savings account",
+      "confidence": 0.987,
+      "cited": [
+        "12 CFR 1005.11",
+        "12 CFR 1005.6"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "21779813",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Debt collection",
+      "confidence": 0.917,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22180895",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Mortgage",
+      "confidence": 1.0,
+      "cited": [
+        "12 CFR 1024.17"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    },
+    {
+      "id": "22205657",
+      "batch": 3,
+      "has_law": true,
+      "status": "escalar",
+      "product": "Money transfer, virtual currency, or money service",
+      "confidence": 0.634,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "21863355",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.972,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22702616",
+      "batch": 3,
+      "has_law": false,
+      "status": "escalar",
+      "product": "Checking or savings account",
+      "confidence": 0.984,
+      "cited": [],
+      "reasons": [
+        "Ninguno de los artículos encontrados resuelve la reclamación."
+      ]
+    },
+    {
+      "id": "22601715",
+      "batch": 3,
+      "has_law": true,
+      "status": "revisar",
+      "product": "Debt collection",
+      "confidence": 0.993,
+      "cited": [
+        "15 USC 1681c-2",
+        "15 USC 1681m",
+        "15 USC 1681s-2"
+      ],
+      "reasons": [
+        "Citas descartadas por no ser literales: 1."
+      ]
+    }
+  ]
+}

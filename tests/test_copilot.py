@@ -6,7 +6,7 @@ import polars as pl
 import pytest
 
 from complaints_copilot import coverage
-from complaints_copilot.copilot import MODEL, Copilot, decide
+from complaints_copilot.copilot import MODEL, REVIEW_REASON, Copilot, decide
 from complaints_copilot.search import Index
 
 FRAGMENTS = pl.DataFrame({
@@ -74,6 +74,8 @@ def test_respond_joins_every_step():
 
     def create(**request):
         requests.append(request)
+        if "<rules>" in request["input"]:
+            return SimpleNamespace(output_text='{"verdict": "resolves"}')
         # La cita va con el número de fuente que recibió el modelo.
         number = 1 if request["input"].index("1692g") < request["input"].index("1005.11") else 2
         return SimpleNamespace(output_text=json.dumps(reply((number, "shall cease"))))
@@ -82,6 +84,34 @@ def test_respond_joins_every_step():
     assert (result.status, result.product) == ("lista", "Debt collection")
     assert result.citations[0]["citation"] == "15 USC 1692g(b)"
     assert requests[0]["model"] == MODEL
+    # El revisor solo recibe la norma citada.
+    assert "shall cease" in requests[1]["input"] and "promptly" not in requests[1]["input"]
+
+
+@pytest.mark.parametrize("verdict", ['{"verdict": "doubtful"}', '{"verdict": "does_not_resolve"}',
+                                     '{"verd', "[]"])
+def test_reviewer_can_only_downgrade_ready_drafts(verdict):
+    def create(**request):
+        if "<rules>" in request["input"]:
+            return SimpleNamespace(output_text=verdict)
+        number = 1 if request["input"].index("1692g") < request["input"].index("1005.11") else 2
+        return SimpleNamespace(output_text=json.dumps(reply((number, "shall cease"))))
+
+    result = make_copilot(create).respond("A collector keeps calling")
+    assert (result.status, result.reasons) == ("revisar", [REVIEW_REASON])
+    assert result.reply and result.citations
+
+
+def test_drafts_already_marked_are_not_reviewed():
+    calls = []
+
+    def create(**request):
+        calls.append(request)
+        return SimpleNamespace(output_text=json.dumps(
+            reply((1, "shall"), (2, "shall"), (2, "never said"))))
+
+    assert make_copilot(create).respond("text").status == "revisar"
+    assert len(calls) == 1
 
 
 def bad_request(code):

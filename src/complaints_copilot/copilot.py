@@ -2,7 +2,8 @@
 
 El resultado tiene uno de tres estados:
 - "lista": hay borrador y todas sus citas son literales.
-- "revisar": hay borrador, pero quizá ninguna norma aplica o se descartó alguna cita.
+- "revisar": hay borrador, pero se descartó alguna cita, quizá ninguna norma aplica o las citadas no
+  resuelven la queja.
 - "escalar": no hay borrador; tiene que verla una persona.
 
 Uso: uv run --env-file .env python -m complaints_copilot.copilot "texto, en inglés"
@@ -16,11 +17,12 @@ from typing import Any
 import joblib
 import polars as pl
 
-from complaints_copilot import answer, coverage, embeddings
+from complaints_copilot import answer, coverage, embeddings, review
 from complaints_copilot.classifier import Classifier
 from complaints_copilot.search import Index, law_probabilities
 
 MODEL = "gpt-5.4-mini"
+REVIEW_REASON = "Quizá las normas citadas no resuelven la reclamación."
 
 
 @dataclass
@@ -69,10 +71,10 @@ class Copilot:
     client: Any
 
     @classmethod
-    def load(cls) -> "Copilot":
+    def load(cls, client: Any = None) -> "Copilot":
         encoder = embeddings.load_encoder()
         return cls(encoder, Classifier.load(), Index.load(encoder),
-                   joblib.load(coverage.MODEL_PATH), answer.make_client())
+                   joblib.load(coverage.MODEL_PATH), client or answer.make_client())
 
     def respond(self, text: str) -> Result:
         if not text.strip():
@@ -86,23 +88,36 @@ class Copilot:
             per_section=answer.FRAGMENTS_PER_SECTION,
         )
         reply = self.write(text, sources)
+        decision = decide(reply, sources, without_law)
+        # Solo se revisa lo que se daría por bueno: lo demás ya lo ve una persona.
+        if decision["status"] == "lista" and not self.passes_review(text, reply, sources):
+            decision |= {"status": "revisar", "reasons": [REVIEW_REASON]}
         return Result(
             product=str(self.classifier.classes[proba.argmax()]),
             confidence=float(proba.max()),
-            **decide(reply, sources, without_law),
+            **decision,
         )
 
     def write(self, text: str, sources: pl.DataFrame) -> dict | None:
+        output_text = self.ask(answer.request(MODEL, text, sources))
+        return None if output_text is None else answer.parse(output_text)
+
+    def passes_review(self, text: str, reply: dict, sources: pl.DataFrame) -> bool:
+        checked = zip(reply["citations"], answer.check(reply, sources), strict=True)
+        cited = sorted({citation["source"] - 1 for citation, c in checked if c["literal"]})
+        output_text = self.ask(review.request(MODEL, text, sources[cited]))
+        return output_text is not None and review.resolves(output_text)
+
+    def ask(self, request: dict) -> str | None:
+        """Respuesta del modelo, o nulo si Azure bloquea el relato: entonces lo ve una persona."""
         from openai import BadRequestError
 
         try:
-            response = self.client.responses.create(**answer.request(MODEL, text, sources))
+            return self.client.responses.create(**request).output_text
         except BadRequestError as error:
-            # Azure bloquea algunos relatos por su contenido: los ve una persona.
             if error.code == "content_filter":
                 return None
             raise
-        return answer.parse(response.output_text)
 
 
 def main() -> None:
